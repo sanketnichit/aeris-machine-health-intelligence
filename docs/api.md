@@ -1,10 +1,10 @@
 # AERIS local research API
 
-This is a versioned local research telemetry interface. It uses Python's standard-library HTTP server and is not intended for public internet exposure. SQLite persistence is local; optional shared-token authentication is available; no live model inference or equipment control is provided. Do not send confidential production telemetry.
+This is a versioned local research telemetry interface. It uses Python's standard-library HTTP server and is not intended for public internet exposure. SQLite persistence is local; a shared token is required for non-loopback binds; no live model inference or equipment control is provided. Do not send confidential production telemetry.
 
 ## Start
 
-With Docker and Docker Compose installed, from the repository root:
+With Docker and Docker Compose installed, set the token as shown in the [quickstart](quickstart.md), then run from the repository root:
 
 ```bash
 docker compose up --build --detach --wait
@@ -24,7 +24,7 @@ Without Docker, run `python -m src.api` and `python -m streamlit run app.py` in 
 |---|---|---|
 | GET | /health | Process health |
 | GET | /v1/schema | Telemetry version and measurement unit registry |
-| GET | /v1/evidence | Verified evidence file metadata, revisions and run links; HTTP 503 on integrity failure |
+| GET | /v1/evidence | Verified evidence file metadata, revisions and run links; HTTP 503 when verification fails |
 | POST | /v1/telemetry/validate | Validate and normalize a telemetry batch; no persistence or forecast |
 | POST | /v1/assets | Register asset metadata and expected measurements |
 | GET | /v1/assets | Fleet completeness overview (bounded list) |
@@ -105,9 +105,9 @@ Schema 3 records one active review incident per asset and event kind. New observ
 
 Resolution is manual and is not evidence of repair. A subsequent scan or new event can open another incident. Freshness scans may be triggered explicitly or by the opt-in local worker below. No external notifications are provided.
 
-## Optional local token
+## API authentication
 
-Set AERIS_API_TOKEN to a randomly generated token of at least 32 printable non-space ASCII characters in the local process environment before starting the service. Compose passes this environment variable to both containers. The fleet dashboard and demonstration client read it from their environment. Send Authorization: Bearer TOKEN on protected routes. Health, schema and published evidence remain public. Without a token, the service remains unauthenticated and local-only. This is a shared token, not role-based access control; it does not replace TLS, network isolation or production authentication. Never commit tokens or expose the configured dashboard publicly.
+Set AERIS_API_TOKEN to a randomly generated token of at least 32 printable non-space ASCII characters in the local process environment before starting the service. Compose passes this environment variable to both containers. The fleet dashboard and demonstration client read it from their environment. Send Authorization: Bearer TOKEN on protected routes. Health, schema and published evidence remain public. Without a token, only an explicit numeric loopback bind is allowed. Docker uses a non-loopback container bind and requires a token. The public evidence endpoint caches verified metadata for up to 60 seconds, refreshing when file metadata changes. This is a shared token, not role-based access control; it does not replace TLS, network isolation or production authentication. Never commit tokens or expose the configured dashboard publicly.
 
 ## Backup and recovery
 

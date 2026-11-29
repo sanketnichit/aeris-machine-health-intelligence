@@ -29,7 +29,13 @@ def test_console_model_bundle_runs(tmp_path):
     path = tmp_path / "ai4i2020.csv"
     pd.DataFrame(rows).to_csv(path, index=False)
 
+    cache = tmp_path / ".aeris_cache"
+    cache.mkdir()
+    untrusted = cache / "untrusted.pkl"
+    untrusted.write_bytes(b"not a trusted model")
     risk_model, preprocessor, explain_model, mode_models = train_console_models(path)
+    assert untrusted.read_bytes() == b"not a trusted model"
+    assert list(cache.iterdir()) == [untrusted]
 
     sample = pd.DataFrame(
         [

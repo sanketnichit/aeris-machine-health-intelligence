@@ -92,3 +92,58 @@ def test_http_persistent_ingestion(service):
     with pytest.raises(HTTPError) as exc:
         post("/v1/telemetry/ingest",changed)
     assert exc.value.code==409
+
+
+@pytest.mark.parametrize("host", ["0.0.0.0", "", "192.0.2.1", "localhost"])
+def test_non_loopback_requires_token(host):
+    with pytest.raises(ValueError, match="required"):
+        make_server(host=host, port=0)
+
+
+def test_authenticated_non_loopback_bind():
+    with make_server(host="0.0.0.0", port=0, token="a" * 32) as server:
+        assert server.token == "a" * 32
+
+
+def test_evidence_cache_refreshes_on_change_and_expiry(tmp_path, monkeypatch):
+    from src import api
+
+    version = tmp_path / "VERSION"
+    version.write_text("0.2.0")
+    evidence = tmp_path / "manifest.json"
+    evidence.write_text("{}")
+    calls = []
+    clock = [0.0]
+    monkeypatch.setattr(api, "ROOT", tmp_path)
+    monkeypatch.setattr(api, "VERSION_PATH", version)
+    monkeypatch.setattr(api.time, "monotonic", lambda: clock[0])
+
+    def verify(root):
+        calls.append(root)
+        if evidence.read_text() != "{}":
+            raise ValueError("invalid evidence")
+        return [{"file": "example.json"}]
+
+    monkeypatch.setattr(api, "verify", verify)
+    cache = api.EvidenceCache()
+    assert cache.get()["version"] == "0.2.0"
+    assert cache.get()["version"] == "0.2.0"
+    assert len(calls) == 1
+    clock[0] = api.EVIDENCE_CACHE_SECONDS
+    cache.get()
+    assert len(calls) == 2
+    evidence.write_text("broken")
+    with pytest.raises(ValueError, match="invalid evidence"):
+        cache.get()
+    assert len(calls) == 3
+    with pytest.raises(ValueError):
+        cache.get()
+
+
+def test_invalid_json_does_not_echo_decoder_details(service):
+    request = Request(service + "/v1/telemetry/validate", data=b'{"private":NaN}',
+                      headers={"Content-Type": "application/json"})
+    with pytest.raises(HTTPError) as exc:
+        urlopen(request, timeout=5)
+    assert exc.value.code == 400
+    assert json.load(exc.value) == {"error": "Invalid request body"}

@@ -19,7 +19,7 @@ I would not use this model for:
 - real maintenance decisions
 - safety-critical control
 - an unknown production fleet
-- claims about any specific industrial company or Formula 1 team
+- claims about a specific industrial fleet without validation
 
 ## Data
 

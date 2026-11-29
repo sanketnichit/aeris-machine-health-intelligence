@@ -4,7 +4,23 @@ Python 3.12 is the tested runtime. The latest archived release is [v0.2.0](https
 
 ## Start the complete local stack
 
-With Docker and Docker Compose installed, clone the repository and run:
+With Docker and Docker Compose installed, first set the shared API token.
+
+Before starting Compose, generate a shared API token in your shell. In PowerShell:
+
+```powershell
+$env:AERIS_API_TOKEN = python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+In Bash:
+
+```bash
+export AERIS_API_TOKEN=$(python -c 'import secrets; print(secrets.token_hex(32))')
+```
+
+Keep the token in your local environment; never commit it.
+
+Clone the repository and run:
 
 ```bash
 git clone https://github.com/sanketnichit/aeris-machine-health-intelligence.git

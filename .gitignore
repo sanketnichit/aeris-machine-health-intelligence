@@ -10,9 +10,9 @@ venv/
 data/ai4i2020.csv
 
 # Generated local artifacts
-.streamlit/
+.streamlit/secrets.toml
 
-# Local persisted AERIS console model cache
+# Legacy local model cache (no longer loaded)
 .aeris_cache/
 
 # Private local telemetry databases

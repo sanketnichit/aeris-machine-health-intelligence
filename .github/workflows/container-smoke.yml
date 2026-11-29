@@ -27,34 +27,39 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Configure local API token
+        run: |
+          token="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+          echo "::add-mask::$token"
+          echo "AERIS_API_TOKEN=$token" >> "$GITHUB_ENV"
       - name: Build and start services
         run: docker compose up --build --detach --wait --wait-timeout 180
       - name: Check dashboard and evidence endpoints
         run: |
-          curl -fsS http://127.0.0.1:8501/_stcore/health
-          curl -fsS http://127.0.0.1:8080/v1/evidence | python -m json.tool
-          curl -fsS http://127.0.0.1:8080/v1/schema | python -m json.tool
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" http://127.0.0.1:8501/_stcore/health
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" http://127.0.0.1:8080/v1/evidence | python -m json.tool
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" http://127.0.0.1:8080/v1/schema | python -m json.tool
       - name: Validate telemetry over HTTP
         run: |
-          curl -fsS -H 'Content-Type: application/json' --data '{"schema_version":1,"records":[{"asset_id":"demo-bearing","timestamp":"2026-11-24T12:00:00Z","measurements":{"horizontal_vibration_rms":{"value":1.25,"unit":"m/s2"}}}]}' http://127.0.0.1:8080/v1/telemetry/validate | python -c 'import sys,json; d=json.load(sys.stdin); assert d["validated_records"]==1 and d["persisted"] is False and d["forecast"] is None; print(d)'
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" -H 'Content-Type: application/json' --data '{"schema_version":1,"records":[{"asset_id":"demo-bearing","timestamp":"2026-11-24T12:00:00Z","measurements":{"horizontal_vibration_rms":{"value":1.25,"unit":"m/s2"}}}]}' http://127.0.0.1:8080/v1/telemetry/validate | python -c 'import sys,json; d=json.load(sys.stdin); assert d["validated_records"]==1 and d["persisted"] is False and d["forecast"] is None; print(d)'
       - name: Verify persistent ingestion and restart
         run: |
-          curl -fsS -H 'Content-Type: application/json' --data '{"asset_id":"demo-bearing","name":"Demo bearing","expected_measurements":["horizontal_vibration_rms","vertical_vibration_rms"]}' http://127.0.0.1:8080/v1/assets
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" -H 'Content-Type: application/json' --data '{"asset_id":"demo-bearing","name":"Demo bearing","expected_measurements":["horizontal_vibration_rms","vertical_vibration_rms"]}' http://127.0.0.1:8080/v1/assets
           payload='{"schema_version":1,"records":[{"asset_id":"demo-bearing","timestamp":"2026-11-24T12:00:00Z","measurements":{"horizontal_vibration_rms":{"value":1.25,"unit":"m/s2"}}}]}'
-          curl -fsS -H 'Content-Type: application/json' --data "$payload" http://127.0.0.1:8080/v1/telemetry/ingest | python -c 'import json,sys; assert json.load(sys.stdin)["inserted"]==1'
-          curl -fsS -H 'Content-Type: application/json' --data "$payload" http://127.0.0.1:8080/v1/telemetry/ingest | python -c 'import json,sys; assert json.load(sys.stdin)["duplicates"]==1'
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" -H 'Content-Type: application/json' --data "$payload" http://127.0.0.1:8080/v1/telemetry/ingest | python -c 'import json,sys; assert json.load(sys.stdin)["inserted"]==1'
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" -H 'Content-Type: application/json' --data "$payload" http://127.0.0.1:8080/v1/telemetry/ingest | python -c 'import json,sys; assert json.load(sys.stdin)["duplicates"]==1'
           docker compose restart api
           docker compose up -d --wait --wait-timeout 90
-          curl -fsS http://127.0.0.1:8080/v1/assets | python -c 'import json,sys; d=json.load(sys.stdin); assert d["assets"][0]["quality"]=="incomplete" and d["assets"][0]["observations"]==1'
-          curl -fsS 'http://127.0.0.1:8080/v1/telemetry/history?asset_id=demo-bearing' | python -c 'import json,sys; assert len(json.load(sys.stdin)["records"])==1'
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" http://127.0.0.1:8080/v1/assets | python -c 'import json,sys; d=json.load(sys.stdin); assert d["assets"][0]["quality"]=="incomplete" and d["assets"][0]["observations"]==1'
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" 'http://127.0.0.1:8080/v1/telemetry/history?asset_id=demo-bearing' | python -c 'import json,sys; assert len(json.load(sys.stdin)["records"])==1'
       - name: Run synthetic fleet fault injection
         run: |
           python scripts/demo_fleet.py | python -c 'import json,sys; d=json.load(sys.stdin); assert d["inserted"]==180 and d["events_created"]>10; print(d)'
           python scripts/demo_fleet.py | python -c 'import json,sys; d=json.load(sys.stdin); assert d["duplicates"]==180 and d["events_created"]==0'
-          curl -fsS 'http://127.0.0.1:8080/v1/events?limit=1000' | python -c 'import json,sys; e=json.load(sys.stdin)["events"]; assert len([x for x in e if x["asset_id"]=="synthetic-missing" and x["kind"]=="missing_measurements"])==10; assert any(x["asset_id"]=="synthetic-drift" and x["kind"]=="configured_bound_breach" for x in e)'
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" 'http://127.0.0.1:8080/v1/events?limit=1000' | python -c 'import json,sys; e=json.load(sys.stdin)["events"]; assert len([x for x in e if x["asset_id"]=="synthetic-missing" and x["kind"]=="missing_measurements"])==10; assert any(x["asset_id"]=="synthetic-drift" and x["kind"]=="configured_bound_breach" for x in e)'
       - name: Check decision engine over HTTP
         run: |
-          curl -fsS 'http://127.0.0.1:8080/v1/advisory?asset_id=synthetic-drift' | python -c 'import json,sys; d=json.load(sys.stdin); assert d["status"]=="review_required"; assert d["forecast"]["remaining_life"] is None; assert d["benchmark_context"]["xjtu_reliability"]["accepted"]==0; print(d)'
+          curl -fsS -H "Authorization: Bearer $AERIS_API_TOKEN" 'http://127.0.0.1:8080/v1/advisory?asset_id=synthetic-drift' | python -c 'import json,sys; d=json.load(sys.stdin); assert d["status"]=="review_required"; assert d["forecast"]["remaining_life"] is None; assert d["benchmark_context"]["xjtu_reliability"]["accepted"]==0; print(d)'
       - name: Collect logs
         if: always()
         run: |

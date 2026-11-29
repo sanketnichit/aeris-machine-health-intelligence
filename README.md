@@ -59,6 +59,20 @@ The research dashboard uses committed evidence and does not need the raw dataset
 
 For the dashboard and local API together:
 
+Before starting Compose, generate a shared API token in your shell. In PowerShell:
+
+```powershell
+$env:AERIS_API_TOKEN = python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+In Bash:
+
+```bash
+export AERIS_API_TOKEN=$(python -c 'import secrets; print(secrets.token_hex(32))')
+```
+
+Keep the token in your local environment; never commit it.
+
 ```bash
 docker compose up --build --detach --wait
 python scripts/demo_fleet.py

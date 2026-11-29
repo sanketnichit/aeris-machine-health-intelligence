@@ -17,3 +17,7 @@ The project code is licensed separately under MIT. The code license does not cha
 - Paderborn: Christian Lessmeier et al., KAt-DataCenter, Chair of Design and Drive Technology, Paderborn University, PHM Europe 2016; [original publisher](https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter), CC BY-NC 4.0; [versioned archive mirror](https://doi.org/10.5281/zenodo.15845309). The registered evidence includes structural metadata and derived diagnostic summaries, not raw signals or PDFs.
 
 The MIT license applies to AERIS code and original documentation, not third-party datasets. The archive contains numerical research summaries and structural metadata with source attribution; third-party rights in any derived material remain subject to the applicable terms. This is a noncommercial research release, not a grant of commercial dataset rights. The release owner must review derived-evidence redistribution permissions before publication. The archived v0.1.0 terms are unchanged.
+
+## Redistribution review status
+
+The existing archive includes derived evidence. Whether particular derived files are subject to the original dataset restrictions must be assessed before further redistribution. No permission is inferred from a public download, and an additional notice cannot replace permission. Until the file-level review is complete, do not treat MFPT- or Paderborn-derived evidence as covered by MIT or as cleared for commercial reuse. The published archive and its historical notices are unchanged.

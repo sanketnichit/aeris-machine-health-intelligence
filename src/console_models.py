@@ -1,17 +1,13 @@
 """Models used by the Streamlit app.
 
-The app uses the same training setup as the main risk-model script. Trained
-models are saved in a local cache so the app does not retrain everything on
-every restart.
+The app uses the same training setup as the main risk-model script.
+Streamlit retains the trained bundle in memory for the running process.
 """
 
 from __future__ import annotations
 
-import hashlib
-import pickle
 from pathlib import Path
 
-import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from .features import MODEL_FEATURES, add_engineered_features
@@ -24,34 +20,6 @@ from .models import (
 )
 
 MODES = ["hdf", "pwf", "osf"]
-CACHE_VERSION = "2026-09-26-console-bundle-v1"
-
-
-def _cache_path(data_path: Path, *, random_state: int = 42) -> Path:
-    """Return a cache path based on the dataset, split seed and model version."""
-    digest = hashlib.sha256(data_path.read_bytes()).hexdigest()[:16]
-    cache_dir = data_path.parent.parent / ".aeris_cache"
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    return cache_dir / f"console_bundle_{CACHE_VERSION}_{digest}_seed{random_state}.pkl"
-
-
-def _load_cached_bundle(cache_path: Path):
-    try:
-        with cache_path.open("rb") as handle:
-            return pickle.load(handle)
-    except (OSError, EOFError, pickle.PickleError, AttributeError, ImportError, ValueError):
-        return None
-
-
-def _save_cached_bundle(cache_path: Path, bundle) -> None:
-    temp_path = cache_path.with_suffix(".tmp")
-    try:
-        with temp_path.open("wb") as handle:
-            pickle.dump(bundle, handle, protocol=pickle.HIGHEST_PROTOCOL)
-        temp_path.replace(cache_path)
-    finally:
-        if temp_path.exists():
-            temp_path.unlink()
 
 
 def train_console_models(
@@ -59,14 +27,8 @@ def train_console_models(
     *,
     random_state: int = 42,
 ):
-    """Load the cached models or train them when needed."""
+    """Train a bundle from the local benchmark; never deserialize model files."""
     data_path = Path(data_path)
-    cache_path = _cache_path(data_path, random_state=random_state)
-
-    cached_bundle = _load_cached_bundle(cache_path)
-    if cached_bundle is not None:
-        return cached_bundle
-
     df = add_engineered_features(load_raw(data_path))
 
     X = df[MODEL_FEATURES]
@@ -101,6 +63,4 @@ def train_console_models(
         mode_model.fit(X_train, df.loc[train_idx, mode])
         mode_models[mode] = mode_model
 
-    bundle = (risk_model, explainer_pre, explain_model, mode_models)
-    _save_cached_bundle(cache_path, bundle)
-    return bundle
+    return risk_model, explainer_pre, explain_model, mode_models

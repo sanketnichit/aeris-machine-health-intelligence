@@ -1,9 +1,12 @@
 """Local research HTTP service. Not an internet-facing production server."""
 import argparse
 import hmac
+import ipaddress
 import os
 import json
 import sqlite3
+import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
@@ -19,6 +22,51 @@ from src.decision_engine import assess_asset, benchmark_context
 
 MAX_BODY = 1024 * 1024
 VERSION_PATH = Path(__file__).resolve().parents[1] / "VERSION"
+EVIDENCE_CACHE_SECONDS = 60
+
+
+def is_loopback(host):
+    # Require a numeric loopback address; do not trust hostname resolution.
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+class EvidenceCache:
+    """Reuse verified metadata, refreshing on file changes or expiry."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.key = None
+        self.payload = None
+        self.expires = 0.0
+
+    @staticmethod
+    def fingerprint():
+        paths = sorted(ROOT.glob("*.json")) + [VERSION_PATH]
+        result = []
+        for path in paths:
+            stat = path.lstat()
+            result.append((str(path), stat.st_mode, stat.st_size, stat.st_ino,
+                           stat.st_mtime_ns, stat.st_ctime_ns))
+        return tuple(result)
+
+    def get(self):
+        with self.lock:
+            key = self.fingerprint()
+            if self.payload is not None and key == self.key and time.monotonic() < self.expires:
+                return self.payload
+            self.payload = None
+            entries = verify(ROOT)
+            version = VERSION_PATH.read_text(encoding="utf-8").strip()
+            if key != self.fingerprint():
+                raise ValueError("Evidence changed during verification")
+            self.key = key
+            self.payload = {"version": version, "evidence": entries,
+                            "scope": "Research benchmark evidence, not industrial certification"}
+            self.expires = time.monotonic() + EVIDENCE_CACHE_SECONDS
+            return self.payload
 
 
 def unique_object(pairs):
@@ -75,13 +123,11 @@ class Handler(BaseHTTPRequestHandler):
                              "scope":"Unit contract; ingestion is opt-in via storage routes, no inference"})
         elif path == "/v1/evidence":
             try:
-                entries = verify(ROOT)
-                version = VERSION_PATH.read_text(encoding="utf-8").strip()
+                payload = self.server.evidence_cache.get()
             except (OSError,ValueError,KeyError,TypeError):
                 self.reply(503, {"error":"Evidence integrity unavailable"})
                 return
-            self.reply(200, {"version":version,"evidence":entries,
-                             "scope":"Research benchmark evidence, not industrial certification"})
+            self.reply(200, payload)
         elif path in ("/v1/assets", "/v1/telemetry/history", "/v1/events", "/v1/incidents", "/v1/advisory"):
             if self.server.database is None:
                 self.reply(503, {"error":"Telemetry storage disabled"})
@@ -177,8 +223,8 @@ class Handler(BaseHTTPRequestHandler):
         except sqlite3.Error:
             self.reply(503,{"error":"Telemetry storage unavailable"})
             return
-        except (ValueError,UnicodeError,RecursionError) as exc:
-            self.reply(400, {"error":str(exc) if isinstance(exc,ValueError) else "Invalid JSON"})
+        except (ValueError, UnicodeError, RecursionError):
+            self.reply(400, {"error": "Invalid request body"})
             return
         self.reply(200,result)
 
@@ -186,11 +232,14 @@ class Handler(BaseHTTPRequestHandler):
 def make_server(host="127.0.0.1", port=8080, database=None, token=None):
     if token is not None and (not isinstance(token,str) or len(token)<32 or not token.isascii() or not token.isprintable() or any(c.isspace() for c in token)):
         raise ValueError("API token must be at least 32 printable non-space ASCII characters")
+    if token is None and not is_loopback(host):
+        raise ValueError("AERIS_API_TOKEN is required for a non-loopback bind")
     if database is not None:
         initialize(database)
     server=ThreadingHTTPServer((host,port),Handler)
     server.database=database
     server.token=token
+    server.evidence_cache = EvidenceCache()
     return server
 
 

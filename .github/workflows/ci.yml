@@ -18,6 +18,8 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Compile Python sources
-        run: python -m compileall -q src app.py extended-validation/src
+        run: python -m compileall -q src app.py research scripts tests extended-validation/src
+      - name: Verify registered research evidence
+        run: python -m research.verify_evidence
       - name: Run tests
         run: pytest -q
