@@ -34,7 +34,7 @@ def fixture(n=8):
             # Candidate coverage varies across specimens; some comparator
             # abstentions become accepted. All decisions are invented.
             shared = fault if repeat == 1 or i % 3 else None
-            zero = fault if repeat == 1 or i % 3 == 1 else None
+            zero = fault if repeat == 1 else None
             records.append({
                 "specimen": specimen, "condition": "synthetic-A",
                 "repeat": repeat, "calibration_id": "fake-calibration",
