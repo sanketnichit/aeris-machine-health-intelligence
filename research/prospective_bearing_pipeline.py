@@ -176,6 +176,7 @@ def run(manifest, root, truth, orders, draws=10000):
         decisions, spectra, reasons = score_blind(blind, root, policy, budget, orders)
         predictions.append({
             "record_id": row["record_id"], "capture_sha256": row["sha256"],
+            "acquired": row["acquired"], "p_rpm": row["p_rpm"], "s_rpm": row["s_rpm"],
             "decisions": decisions, "reasons": reasons,
         })
         staged.append((row, decisions, spectra))
