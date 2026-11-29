@@ -254,7 +254,7 @@ def bootstrap(strata, field, draws=10_000, seed=20261129):
         for _ in range(draws)
     )
     # Conservative draft gate: no inference from degenerate bootstrap or
-    # fewer than five variable specimen contributions. Not a rare-event CI.
+    # fewer than five nonzero specimen contributions. Not a rare-event CI.
     varying = sum(sum(v != 0 for v in g) for g in groups)
     informative = (
         all(len(g) >= 5 for g in groups) and varying >= 5
@@ -317,9 +317,35 @@ def analyze(fixture, draws=10_000):
             condition: {m: summarize([r for r in rows if r[0][1] == condition], m) for m in METHODS}
             for condition in fixture["conditions"]
         },
+        "per_specimen": {
+            specimen: {m: summarize([r for r in rows if r[0][0] == specimen], m)
+                       for m in METHODS}
+            for specimen in fixture["specimens"]
+        },
         "reference_control_disagreement": {
             m: sum(methods[m]["label"] != methods["reference_control"]["label"]
                    for _, _, has_ref, methods in rows if has_ref)
             for m in METHODS if m != "reference_control"
         },
     }
+
+
+def main():
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("fixture", type=Path, help="synthetic fixture JSON")
+    parser.add_argument("--draws", type=int, default=10_000)
+    args = parser.parse_args()
+    try:
+        fixture = json.loads(args.fixture.read_text(encoding="utf-8"))
+        result = analyze(fixture, args.draws)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
