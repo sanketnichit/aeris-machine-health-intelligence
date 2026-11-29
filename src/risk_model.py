@@ -28,9 +28,21 @@ except ImportError:  # direct script execution from src/
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "reports" / "risk_model.md"
+REPORT = ROOT / "reports" / "risk_model_recheck.md"
 
 FEATURES = MODEL_FEATURES
+
+
+def compare_calibrators(X_train, y_train):
+    """Compare methods using outer training folds and inner calibration folds."""
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    scores = {}
+    for method in ("sigmoid", "isotonic"):
+        estimator = build_calibrated_hgb(calibration_method=method, cv=5, n_jobs=1)
+        probabilities = cross_val_predict(estimator, X_train, y_train, cv=cv,
+                                          method="predict_proba", n_jobs=1)[:, 1]
+        scores[method] = brier_score_loss(y_train, probabilities)
+    return scores
 
 
 def main() -> None:
@@ -46,7 +58,9 @@ def main() -> None:
         stratify=y,
     )
 
-    calibrated = build_calibrated_hgb(cv=5, n_jobs=-1)
+    calibration_scores = compare_calibrators(X_train, y_train)
+    # Preserve the archived sigmoid primary; do not retune using observed test outcomes.
+    calibrated = build_calibrated_hgb(calibration_method="sigmoid", cv=5, n_jobs=-1)
     calibrated.fit(X_train, y_train)
 
     risk = calibrated.predict_proba(X_test)[:, 1]
@@ -57,26 +71,6 @@ def main() -> None:
     f1 = f1_score(y_test, predicted_failure, zero_division=0)
     pr_auc = average_precision_score(y_test, risk)
     brier = brier_score_loss(y_test, risk)
-
-    sigmoid = build_calibrated_hgb(
-        calibration_method="sigmoid",
-        cv=5,
-        n_jobs=-1,
-    ).fit(X_train, y_train)
-    isotonic = build_calibrated_hgb(
-        calibration_method="isotonic",
-        cv=5,
-        n_jobs=-1,
-    ).fit(X_train, y_train)
-
-    sigmoid_brier = brier_score_loss(
-        y_test,
-        sigmoid.predict_proba(X_test)[:, 1],
-    )
-    isotonic_brier = brier_score_loss(
-        y_test,
-        isotonic.predict_proba(X_test)[:, 1],
-    )
 
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     base = build_hgb_pipeline()
@@ -130,13 +124,13 @@ def main() -> None:
         f"- PR-AUC: **{pr_auc:.3f}**\n",
         f"- Brier score: **{brier:.4f}**\n\n",
         "## Calibration choice\n\n",
-        "For the same held-out test set:\n\n",
-        f"- Sigmoid calibration Brier score: **{sigmoid_brier:.5f}**\n",
-        f"- Isotonic calibration Brier score: **{isotonic_brier:.5f}**\n\n",
-        "Sigmoid was retained for v1 because the mapping is simpler and less flexible for a small positive class.\n\n",
+        "Nested out-of-fold comparison on the training partition only:\n\n",
+        f"- Sigmoid calibration Brier score: **{calibration_scores['sigmoid']:.5f}**\n",
+        f"- Isotonic calibration Brier score: **{calibration_scores['isotonic']:.5f}**\n\n",
+        "The historical sigmoid primary is fixed. This training-only comparison is a retrospective development audit, not a new independent validation or a change to the archived result.\n\n",
         "## Decision threshold\n\n",
         "The threshold is separate from the model score. Different uses can need different thresholds.\n\n",
-        "Using out-of-fold predictions from the training partition, the raw-model thresholds below produced the following untouched-test results:\n\n",
+        "Raw-model thresholds come from training-fold predictions. The table rechecks the previously observed test partition; it is not a fresh holdout.\n\n",
         "| Objective | OOF threshold | Test precision | Test recall | Test F1 |\n",
         "|---|---:|---:|---:|---:|\n",
     ]

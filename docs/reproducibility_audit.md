@@ -63,7 +63,7 @@ The confusion matrix is:
 
 The main evaluation is a stratified 80/20 split with random seed 42.
 
-Model selection uses 5-fold stratified cross-validation on the training part only. The held-out test rows are kept aside for the reported result.
+The original threshold selection used stratified training-fold predictions. The historical calibration comparison also reported both methods on the test partition, so that comparison is descriptive, not independent evidence for selecting a method. The current risk-model script compares calibrators with nested cross-validation within the training partition and preserves the sigmoid primary. It writes a separate recheck report rather than overwriting the archived metrics. This is retrospective: the original test partition has already been observed.
 
 ## Other checks
 
@@ -79,7 +79,7 @@ The extended-validation folder has additional scripts for:
 - calibration
 - failure-mode experiments
 
-These are supporting checks. They are not extra tuning on the final test set.
+These are supporting checks; comparisons on the previously observed test set are descriptive and must not be used as independent confirmation of a new model choice.
 
 ## What this does and does not show
 

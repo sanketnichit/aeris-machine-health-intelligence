@@ -19,3 +19,6 @@ data/ai4i2020.csv
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
+
+# Local retrospective report (archived report remains unchanged)
+reports/risk_model_recheck.md

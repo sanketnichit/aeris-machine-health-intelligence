@@ -24,7 +24,7 @@ For the same test set:
 - Sigmoid calibration Brier score: **0.00752**
 - Isotonic calibration Brier score: **0.00742**
 
-I kept sigmoid because the ranking is almost the same and the mapping is simpler for this small positive class.
+The historical primary uses sigmoid calibration. Both test-set scores were observed, so this comparison cannot independently validate the choice of calibration method. The current script writes a separate retrospective recheck using training-only nested cross-validation for the comparison.
 
 ## Thresholds
 
