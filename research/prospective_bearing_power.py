@@ -161,7 +161,8 @@ def wilson(successes, trials):
     den = 1 + z * z / trials
     center = (p + z * z / (2 * trials)) / den
     half = z * math.sqrt(p * (1 - p) / trials + z * z / (4 * trials**2)) / den
-    return [max(0., center - half), min(1., center + half)]
+    return [0. if successes == 0 else max(0., center - half),
+            1. if successes == trials else min(1., center + half)]
 
 
 def plan(scenario, sizes=SIZES, *, repeats=8, trials=200, bootstrap_draws=500, seed=20261129):
