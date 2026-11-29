@@ -1,6 +1,6 @@
 # AERIS quickstart
 
-Python 3.12 is the CI-tested runtime. See VERSION for the current candidate. AERIS is a research demonstrator, not certified machinery monitoring.
+Python 3.12 is the tested runtime. The latest archived release is [v0.2.0](https://doi.org/10.5281/zenodo.24533914). AERIS is a research prototype, not a certified machinery monitoring system.
 
 ## Start the complete local stack
 
@@ -41,14 +41,14 @@ python -m streamlit run app.py
 
 In a second activated terminal, run `python -m src.api` to enable the fleet workspace. Run the demo client in another terminal. The research workspace reads committed evidence without raw dataset acquisition or training. AI4I classification may download the UCI benchmark and fit models on first use.
 
-## Demonstration walkthrough
+## Dashboard walkthrough
 
-1. Research intelligence: evidence map, official NASA result and the asymmetric-penalty ranking. Explain that simulated engines differ from industrial field assets.
+1. Research intelligence: evidence map, official NASA result and the asymmetric-penalty ranking. The engine data are simulated.
 2. Temporal replay and physical vibration replay: change the observed endpoint; reveal ground truth only for retrospective inspection.
-3. Adaptive reliability and independent replication: show zero accepted forecasts and failure to replicate adaptive superiority.
+3. Adaptive reliability and independent replication: compare the zero-coverage forecasting policy and the independent replication results.
 4. Telemetry fleet: choose synthetic-drift, inspect the review recommendation, reasons and withheld forecast. Expand monitoring events, incidents and deviation history; contrast synthetic-missing.
 5. Virtual degradation laboratory: compare three maintenance policies with shared random innovations, vary workload and hypothetical costs, and inspect the separate measured vibration-state audit. Neither model is a calibrated physical twin.
-6. Technical report: download the evidence-linked report. Explain negative results and deployment limits.
+6. Technical report: download the evidence-linked report. The report includes negative results and deployment limits.
 
 ## Reproduction
 

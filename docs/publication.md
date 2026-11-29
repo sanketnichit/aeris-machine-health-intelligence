@@ -12,7 +12,7 @@
 - Code license: MIT; third-party terms in [DATA_LICENSE.md](../DATA_LICENSE.md).
 - [v0.2.0 acceptance](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/45621480240), [versioned archive validation](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/45621480466), [GitHub publication](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/45627239616).
 
-Both released revisions are immutable. The creator's published Zenodo page confirms v0.2.0, its version linkage and all five archived filenames. The following MD5 values are transcribed from that page, not independently obtained from Zenodo's file bytes:
+The published Zenodo record lists v0.2.0, its version linkage and the five files below. These MD5 values were copied from the record; they have not been independently checked against the Zenodo downloads. The tagged source revisions are preserved.
 
 | File | Reported MD5 |
 |---|---|
@@ -32,4 +32,4 @@ Use the version-specific DOI for reproducible research and the concept DOI for c
 
 ## Academic scope
 
-A software archive and DOI are not peer review. No journal acceptance, conference publication or preprint is claimed for AERIS. Development and documentation involved substantial AI assistance. Negative and inconclusive results are preserved. See [scientific conclusions](../research/SCIENTIFIC_CONCLUSIONS.md), [release closure](next_research_release_closure.md) and [roadmap](roadmap.md). No prospective field validation, calibrated physical diagnosis or production certification is established. Publication does not certify third-party redistribution rights.
+The DOI identifies a software release, not a peer-reviewed article. Development and documentation involved substantial AI assistance. The [scientific conclusions](../research/SCIENTIFIC_CONCLUSIONS.md) include negative and inconclusive results. The [working manuscript](manuscript/manuscript_v0.3.md) has not been submitted. The software has not undergone prospective field validation, physical diagnostic calibration or production certification. Publication does not establish third-party redistribution permissions.

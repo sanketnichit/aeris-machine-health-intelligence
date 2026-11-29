@@ -1,12 +1,12 @@
-# AERIS research program
+# Research studies and evidence
 
-## Baseline freeze
+## Original AI4I benchmark
 The existing AI4I benchmark at commit 47a677344f6bba8e429fe1bb79a7a73675d7b39e is the reference. Its reported AP 0.8986 is a synthetic snapshot-classification result, not prospective failure forecasting. Do not overwrite its reports with new-task results.
 
 ## Primary research question
 Can physics-informed temporal representations and uncertainty-aware abstention improve prognostic decisions on unseen machine units and operating regimes relative to simple baselines? This is a hypothesis, not a novelty or performance claim.
 
-## Evidence gates
+## Study design
 1. Harden cache identity and report provenance; add regression tests.
 2. Compare known AI4I generation-rule baselines against ML; label rule reconstruction explicitly. Stress test sensor noise, missingness and operating-regime shifts. Freeze protocols before final evaluation.
 3. Build a separate run-to-failure benchmark: start with NASA C-MAPSS, use unit-disjoint development/validation partitions, preserve official test labels, fit preprocessing on training units only, and compare constant/linear/tree baselines before sequence models. Report MAE, RMSE and asymmetric penalty; distinguish simulated cycles from real time.
@@ -30,7 +30,7 @@ Record dataset source/version/hash, license, unit IDs and split hashes, configur
 
 The development workflow is [research-cmapss.yml](../.github/workflows/research-cmapss.yml). The official workflow is separate, pinned to its frozen implementation revision. See [research-fd001-official.yml](../.github/workflows/research-fd001-official.yml). Do not use official test outcomes to optimize or select candidates.
 
-## Current milestone
+## Physical bearing forecasting
 The [adaptive physical findings](XJTU_ADAPTIVE_FINDINGS.md) are published, including the failed selective forecasting policy (zero accepted forecasts). The [PRONOSTIA independent replication](PRONOSTIA_FINDINGS.md) is complete. The frozen 2x gate improves MAE over the age reference by 4.0%, but loses to the learned comparator; the XJTU adaptive advantage did not replicate. The evaluation population is now observed. No field safety claim.
 
 ## Evidence integrity
@@ -40,7 +40,7 @@ Run `python -m research.verify_evidence` from the repository root to check all r
 
 [Protocol](TWIN_CALIBRATION_PROTOCOL.md) · [Findings](TWIN_CALIBRATION_FINDINGS.md) · [Evidence](evidence/twin_calibration_summary.json). Six learning bearings, eleven previously observed evaluation bearings, 54 short-horizon endpoints. Condition-specific drift improves pooled MAE by 1.16% versus persistence; broad empirical residual bands and mixed bearing-level results preclude a calibrated physical twin claim. The virtual maintenance model remains synthetic.
 
-## Post-release measurement reliability program
+## Bearing measurement uncertainty
 
 The CWRU/MFPT transfer is a selected laboratory diagnostic result, distinct from prognostic forecasting. Subsequent MFPT experiments reuse the same 17 recordings and are retrospective, not new independent samples.
 
@@ -69,7 +69,7 @@ The research dashboard and generated technical report expose the registered stud
 
 [Structural intake findings](PADERBORN_INTAKE_FINDINGS.md). All 12 inspected waveforms differ from the nominal sample count. No diagnostic performance claim.
 
-[Stored timing findings](PADERBORN_TIMEBASE_FINDINGS.md) and [pre-scoring cohort](PADERBORN_COHORT_PROTOCOL.md). Nonuniform timestamp vectors do not establish ADC clock jitter; scoring remains blocked.
+[Stored timing findings](PADERBORN_TIMEBASE_FINDINGS.md) and [pre-scoring cohort](PADERBORN_COHORT_PROTOCOL.md). Nonuniform timestamp vectors do not establish ADC clock jitter. This initial audit did not score diagnostics; the later conditional study is linked below.
 
 [Primary cohort inventory findings](PADERBORN_COHORT_FINDINGS.md): 17 specimens, 1,360 recording names, 34 fingerprinted fact sheets and measurement logs; no waveform scoring.
 
