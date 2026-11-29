@@ -21,3 +21,5 @@ The MIT license applies to AERIS code and original documentation, not third-part
 ## Redistribution review status
 
 The existing archive includes derived evidence. Whether particular derived files are subject to the original dataset restrictions must be assessed before further redistribution. No permission is inferred from a public download, and an additional notice cannot replace permission. Until the file-level review is complete, do not treat MFPT- or Paderborn-derived evidence as covered by MIT or as cleared for commercial reuse. The published archive and its historical notices are unchanged.
+
+The [v0.2.0 evidence rights inventory](docs/evidence_rights_inventory.md) lists the 15 affected JSON files and records the scope and limits of the local archive inspection.

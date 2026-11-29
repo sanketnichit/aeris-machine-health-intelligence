@@ -1,0 +1,27 @@
+name: Dependency audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - requirements.txt
+      - constraints-linux-py312.txt
+      - .github/workflows/dependency-audit.yml
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audit tool in an isolated environment
+        run: python -m pip install pip-audit
+      - name: Audit pinned release dependency versions
+        run: python -m pip_audit --no-deps --disable-pip -r constraints-linux-py312.txt

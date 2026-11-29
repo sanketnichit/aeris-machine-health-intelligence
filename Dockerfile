@@ -2,8 +2,8 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
 WORKDIR /opt/aeris
 RUN groupadd --gid 10001 aeris && useradd --uid 10001 --gid 10001 --create-home aeris
-COPY requirements.txt .
-RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt constraints-linux-py312.txt ./
+RUN python -m pip install --no-cache-dir -r requirements.txt -c constraints-linux-py312.txt && python -m pip check
 COPY --chown=aeris:aeris app.py VERSION LICENSE ./
 COPY --chown=aeris:aeris src/ src/
 COPY --chown=aeris:aeris research/ research/

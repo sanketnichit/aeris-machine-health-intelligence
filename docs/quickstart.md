@@ -68,6 +68,8 @@ In a second activated terminal, run `python -m src.api` to enable the fleet work
 
 ## Reproduction
 
+For Linux/Python 3.12, use the [release dependency constraints](dependency_reproducibility.md) to match the archived environment versions.
+
 ```bash
 python -m research.technical_report --output AERIS_technical_report.md
 ```
