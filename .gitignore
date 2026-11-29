@@ -27,3 +27,8 @@ reports/risk_model_recheck.md
 .coverage
 coverage.xml
 htmlcov/
+
+# Local wheel lock verification artifacts
+.lock-venv/
+wheelhouse/
+lock-evidence/

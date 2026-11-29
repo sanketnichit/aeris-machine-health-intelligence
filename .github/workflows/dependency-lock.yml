@@ -1,0 +1,43 @@
+name: Dependency lock verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - requirements.txt
+      - constraints-linux-py312.txt
+      - scripts/build_dependency_lock.py
+      - .github/workflows/dependency-lock.yml
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resolve and download constrained wheels
+        run: |
+          python -c "import platform, sys; assert platform.machine() == 'x86_64' and sys.version_info[:2] == (3, 12)"
+          mkdir -p lock-evidence wheelhouse
+          python -m pip download --only-binary=:all: -r requirements.txt -c constraints-linux-py312.txt -d wheelhouse
+      - name: Generate wheel hashes
+        run: python scripts/build_dependency_lock.py --wheelhouse wheelhouse --constraints constraints-linux-py312.txt --output lock-evidence/requirements-linux-x86_64-py312.lock
+      - name: Verify offline installation
+        run: |
+          python -m venv .lock-venv
+          .lock-venv/bin/python -m pip install --no-index --find-links wheelhouse --require-hashes -r lock-evidence/requirements-linux-x86_64-py312.lock
+          .lock-venv/bin/python -m pip check
+          .lock-venv/bin/python -m research.verify_evidence
+          .lock-venv/bin/python -m pytest -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-wheel-lock
+          path: lock-evidence/
