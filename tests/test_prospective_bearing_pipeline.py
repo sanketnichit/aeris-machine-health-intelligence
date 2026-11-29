@@ -125,3 +125,58 @@ def test_unavailable_scheduled_capture_remains_in_report(dataset):
     report = run(missing, root, truth, ORDERS, draws=100)
     assert report["paired_analysis"]["scheduled_records"] == 3
     assert report["paired_analysis"]["methods"]["point"]["states"]["unavailable"] == 1
+
+
+def test_shared_guard_failure_does_not_erase_valid_controls(dataset, monkeypatch):
+    from research import prospective_bearing_pipeline as pipeline
+
+    root, manifest, _ = dataset
+    row = {k: manifest["captures"][1][k] for k in BLIND_FIELDS}
+    original_guard = pipeline.guard
+
+    def selective_failure(spectra, p, s, orders, budget, common):
+        if common:
+            raise ValueError("synthetic method-specific domain failure")
+        return original_guard(spectra, p, s, orders, budget, common)
+
+    monkeypatch.setattr(pipeline, "guard", selective_failure)
+    decisions, spectra, reasons = score_blind(row, root, POLICY, BUDGET, ORDERS)
+    assert decisions["point"] == {"state": "accepted", "label": "inner"}
+    assert decisions["zero_common"] == {"state": "accepted", "label": "inner"}
+    assert decisions["shared"] == {"state": "invalid", "label": None}
+    assert spectra is not None
+    assert "shared:unsupported_guard_inputs" in reasons
+    assert pipeline.reference_control(spectra, [1499.9, 1500.1], ORDERS)["label"] == "inner"
+
+
+def test_conflicting_indications_preserve_point_comparator(dataset):
+    root, manifest, _ = dataset
+    row = {k: manifest["captures"][1][k] for k in BLIND_FIELDS}
+    row["s_rpm"] = 1530
+    decisions, spectra, _ = score_blind(row, root, POLICY, BUDGET, ORDERS)
+    assert decisions["point"]["label"] == "inner"
+    assert decisions["zero_common"]["state"] == "conflict"
+    assert decisions["shared"]["state"] == "conflict"
+    assert spectra is not None
+
+
+def test_clipped_capture_withholds_all_spectral_methods(dataset):
+    root, manifest, _ = dataset
+    row = {k: manifest["captures"][1][k] for k in BLIND_FIELDS}
+    decisions, spectra, reasons = score_blind(
+        row, root, {**POLICY, "clip_abs_m_s2": .1}, BUDGET, ORDERS
+    )
+    assert all(d["state"] == "unavailable" for d in decisions.values())
+    assert spectra is None
+    assert "clipping_threshold_reached" in reasons
+
+
+def test_nonuniform_stored_grid_not_silently_resampled():
+    raw = b"time_s,acceleration_m_s2\n0,1\n0.000039,2\n0.000078125,3\n"
+    # The mean rate and gap pass intake; the middle sample is shifted by
+    # less than a microsecond but more than the pipeline grid tolerance.
+    spectra, reasons = spectra_from_capture(
+        raw, hashlib.sha256(raw).hexdigest(), {**POLICY, "minimum_span_s": .00001}
+    )
+    assert spectra is None
+    assert reasons == ["nonuniform_synthetic_timebase"]

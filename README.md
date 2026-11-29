@@ -27,6 +27,12 @@ Development and documentation involved substantial AI assistance. See the [publi
 
 The [research index](research/README.md) links to experiment protocols, results and reproducibility instructions. See also the [scientific conclusions](research/SCIENTIFIC_CONCLUSIONS.md) and the [working bearing-diagnostics manuscript](docs/manuscript/manuscript_v0.3.md). The manuscript is not peer reviewed or submitted for publication.
 
+## Current research focus
+
+The software release v0.2.0 is complete; subsequent work focuses on whether shared speed-measurement errors undermine selective bearing diagnosis. The [manuscript review](docs/manuscript_review_2026-11-29.md) identifies the remaining scientific limitations. The [prospective study protocol](docs/confirmatory_bearing_study_protocol.md) is a draft, not a registered or executed physical experiment. The [feasibility simulation results](docs/prospective_power_run_2026-11-29.md) use hypothetical assumptions, and the [integrated pipeline](docs/prospective_bearing_pipeline.md) is tested on synthetic signals only.
+
+The next research gates are independent mathematical and literature review, a matched comparator design, dataset-rights clarification and access to a supervised calibrated pilot. Further platform expansion is not a requirement for the completed software release. New releases and scientific claims require separate evidence and review.
+
 ## Application
 
 The Streamlit dashboard includes:

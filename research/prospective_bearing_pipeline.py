@@ -134,13 +134,22 @@ def score_blind(row, root, policy, budget, orders):
     spectra, reasons = spectra_from_capture(raw, row["sha256"], policy)
     if spectra is None:
         return unavailable(methods), None, reasons
+    # A method-specific domain failure must not erase valid paired controls.
     try:
         primary = point(spectra, centers_for(row["p_rpm"], orders))
-        zero, zr = guard(spectra, row["p_rpm"], row["s_rpm"], orders, budget, 0)
-        shared, sr = guard(spectra, row["p_rpm"], row["s_rpm"], orders, budget, budget["c"])
     except ValueError:
-        return {m: outcome("invalid") for m in methods}, None, ["unsupported_guard_inputs"]
-    return {"point": primary, "zero_common": zero, "shared": shared}, spectra, [zr, sr]
+        primary = outcome("invalid")
+    decisions = {"point": primary}
+    reasons = ["point_domain_invalid"] if primary["state"] == "invalid" else []
+    for method, common in (("zero_common", 0), ("shared", budget["c"])):
+        try:
+            decisions[method], reason = guard(
+                spectra, row["p_rpm"], row["s_rpm"], orders, budget, common
+            )
+        except ValueError:
+            decisions[method], reason = outcome("invalid"), "unsupported_guard_inputs"
+        reasons.append(f"{method}:{reason}")
+    return decisions, spectra, reasons
 
 
 def reference_control(spectra, reference, orders):
