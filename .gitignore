@@ -22,3 +22,8 @@ data/ai4i2020.csv
 
 # Local retrospective report (archived report remains unchanged)
 reports/risk_model_recheck.md
+
+# Local coverage reports
+.coverage
+coverage.xml
+htmlcov/

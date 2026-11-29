@@ -1,4 +1,4 @@
-# Resolved Linux/Python 3.12 environment from the v0.2.0 release.
+# Linux/Python 3.12 maintenance constraints, based on v0.2.0.
 # Source: environment.txt in the archived release package (2026-11-25).
 # Use with requirements.txt; this is a version constraint, not a wheel-hash lock.
 altair==6.3.0
@@ -29,7 +29,8 @@ numba==0.68.1
 numpy==2.5.3
 packaging==26.4
 pandas==3.0.6
-pillow==12.3.0
+# Security update: dependency audit 46265475502 lists 13.0.0 as the fix.
+pillow==13.0.0
 pluggy==1.7.0
 protobuf==7.36.2
 pyarrow==25.0.1
