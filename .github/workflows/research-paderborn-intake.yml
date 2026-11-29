@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/research-paderborn-intake.yml
+      - .github/actions/paderborn-setup/action.yml
       - research/paderborn_intake.py
 permissions:
   contents: read
@@ -14,11 +15,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements.txt rarfile==4.2
-      - run: sudo apt-get update && sudo apt-get install -y libarchive-tools
+      - uses: ./.github/actions/paderborn-setup
       - run: python -m pytest -q tests/test_paderborn_intake.py
       - run: python -m research.verify_evidence
       - name: Acquire and inspect pinned source archives

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/research-paderborn-documents.yml
+      - .github/actions/paderborn-setup/action.yml
       - research/paderborn_documents.py
 permissions:
   contents: read
@@ -14,11 +15,9 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: ./.github/actions/paderborn-setup
         with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements.txt rarfile==4.2
-      - run: sudo apt-get update && sudo apt-get install -y libarchive-tools poppler-utils
+          specimen-documents: 'true'
       - run: python -m pytest -q tests/test_paderborn_documents.py tests/test_paderborn_cohort.py
       - run: python -m research.verify_evidence
       - name: Extract bounded technical metadata from pinned PDFs
