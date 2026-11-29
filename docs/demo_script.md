@@ -1,4 +1,4 @@
-# AERIS demo notes
+# AI4I classification demonstration
 
 ## Before the demo
 
@@ -10,9 +10,7 @@ The app uses the same model code as the main scripts.
 
 ## Start
 
-Say something like:
-
-> "AERIS is my machine-failure prediction project. I used the AI4I 2020 dataset and built a small pipeline that takes machine readings, predicts failure risk, and shows what the model used for that prediction."
+Explain the AI4I workspace: it estimates the benchmark failure label from machine readings and shows model explanations. For the wider research demonstration, see [research demonstration](final_demonstration.md).
 
 ## Example 1: failed machine
 
@@ -29,39 +27,29 @@ Use this test-set row:
 
 This row is from the test set used for the project result, so don't change the values during the demo.
 
-The current model gives roughly **93.1%** risk.
+The original demonstration recorded roughly **93.1%** risk. Check the displayed value in the running environment.
 
-Explain it like this:
+The score estimates the failure label for this benchmark row; it is not a physical machine-health percentage.
 
-> "This is the model's estimated risk for this benchmark row. It is not a real machine-health percentage."
-
-Then point at the threshold and say:
-
-> "I kept the risk score separate from the alert threshold because the right threshold depends on how costly false alarms and missed failures are."
+Explain why the alert threshold is separate from the score: the appropriate threshold depends on the costs of false alarms and missed failures.
 
 ## Explanation
 
 Show the SHAP chart.
 
-A simple explanation is:
-
-> "These values show which inputs moved the tree model toward or away from the failure class. They explain the model, not the physical machine."
+The SHAP values show which inputs moved the tree model toward or away from the failure class. They explain the model, not the physical machine.
 
 ## Failure modes
 
 Show HDF, PWF and OSF.
 
-Say:
-
-> "The dataset can have more than one failure flag on a row, so I show these as separate scores instead of pretending there is always one diagnosis."
+The dataset can have more than one failure flag per row, so the interface presents separate scores rather than a mutually exclusive diagnosis.
 
 TWF and RNF are left out of the main panel because their results were much weaker in the tests.
 
 ## If they ask what is interesting about the project
 
-Say:
-
-> "The dashboard is the easy part. I also checked the class imbalance, compared models, tested the two derived features, checked calibration, looked at errors and tried different train/test splits. The main limitation is that AI4I is synthetic."
+Discuss the model comparisons, feature ablation, calibration, error analysis and split sensitivity. Explain that AI4I is synthetic and that the generator-rule baseline outperforms the classifier at the fixed threshold.
 
 ## Backup example
 
@@ -76,4 +64,4 @@ Use this row if the first one is inconvenient:
 - Temperature delta: **11.0 K**
 - Mechanical power: **5.4 kW**
 
-This row is labelled non-failure in the benchmark and gives about **0.07%** risk with the current model.
+This row is labelled non-failure in the benchmark and gave about **0.07%** risk in the original demonstration. Check the displayed value rather than assuming the same result.

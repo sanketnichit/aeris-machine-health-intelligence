@@ -6,8 +6,8 @@ Start the isolated local Compose stack using the quickstart. Populate the determ
 
 | Segment | Demonstrate | Explain |
 |---|---|---|
-| Research overview | Evidence map and linked results | Four benchmark datasets, distinct populations and targets; no pooled accuracy score. |
-| Prognostics | Official NASA endpoint comparison and temporal replay | Primary MAE improvement, asymmetric penalty trade-off and causal feature construction. |
+| Research overview | Evidence map and linked results | Separate simulated and laboratory benchmarks with distinct populations and targets; no pooled accuracy score. |
+| Prognostics | Official NASA endpoint comparison and temporal replay | Primary and comparator MAE, asymmetric penalty trade-off and features available at the prediction endpoint. |
 | Physical bearings | XJTU reliability, PRONOSTIA replication and measured replay | Why method transfer is difficult and why zero accepted forecasts is important evidence. |
 | Fleet | Synthetic drift and missing-signal assets, advisory reasons and incident history | Transactional ingestion, explicit rule triggers and withheld unvalidated predictions. |
 | Virtual laboratory | Vary workload and observation noise; compare maintenance policies | Shared seeded random innovations, hypothetical costs and model-form limitations. |

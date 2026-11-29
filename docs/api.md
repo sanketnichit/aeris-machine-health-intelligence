@@ -51,10 +51,10 @@ Example request body:
 Save as telemetry.json and submit:
 
 ```bash
-curl -H "Content-Type: application/json" --data-binary @telemetry.json http://127.0.0.1:8080/v1/telemetry/validate
+curl -H "Authorization: Bearer $AERIS_API_TOKEN" -H "Content-Type: application/json" --data-binary @telemetry.json http://127.0.0.1:8080/v1/telemetry/validate
 ```
 
-Use curl.exe in Windows PowerShell. Response includes normalized UTC timestamps, record and asset counts, status validated_only, persisted=false and forecast=null. The API does not infer units or silently convert them. It rejects duplicate JSON keys, invalid timestamps, nonfinite numeric measurements, unknown fields and units, and non-increasing per-asset timestamps within the batch. Limits: 1 MiB body and 1000 records. These are contract checks, not calibrated engineering operating limits.
+In Windows PowerShell, use `curl.exe` and replace `$AERIS_API_TOKEN` with `$env:AERIS_API_TOKEN`. For a tokenless numeric-loopback Python service, omit the Authorization header. The response includes normalized UTC timestamps, record and asset counts, status validated_only, persisted=false and forecast=null. The API does not infer units or silently convert them. It rejects duplicate JSON keys, invalid timestamps, nonfinite numeric measurements, unknown fields and units, and non-increasing per-asset timestamps within the batch. Limits: 1 MiB body and 1000 records. These are contract checks, not calibrated engineering operating limits.
 
 ## Persistent telemetry
 

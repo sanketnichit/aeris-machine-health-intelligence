@@ -4,9 +4,7 @@ Python 3.12 is the tested runtime. The latest archived release is [v0.2.0](https
 
 ## Start the complete local stack
 
-With Docker and Docker Compose installed, first set the shared API token.
-
-Before starting Compose, generate a shared API token in your shell. In PowerShell:
+With Docker and Docker Compose installed, generate a shared API token before starting the stack. In PowerShell:
 
 ```powershell
 $env:AERIS_API_TOKEN = python -c "import secrets; print(secrets.token_hex(32))"
@@ -68,7 +66,13 @@ In a second activated terminal, run `python -m src.api` to enable the fleet work
 
 ## Reproduction
 
-For Linux/Python 3.12, use the [release dependency constraints](dependency_reproducibility.md) to match the archived environment versions.
+For Linux x86_64 with CPython 3.12, use the [verified maintenance lock](dependency_reproducibility.md):
+
+```bash
+python -m pip install --only-binary=:all: --require-hashes -r requirements-linux-x86_64-py312.lock
+```
+
+Use the archived release's own environment record for historical reproduction.
 
 ```bash
 python -m research.technical_report --output AERIS_technical_report.md

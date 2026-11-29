@@ -1,6 +1,6 @@
 # AERIS Runbook
 
-This file is just the quick setup/reference I use for the project.
+Local commands for running the benchmark and dashboard. For Compose, API authentication and backup instructions, see the [quickstart](docs/quickstart.md).
 
 ## 1. Python environment
 
@@ -10,7 +10,11 @@ On Windows PowerShell:
 
     py -m venv .venv
     .\.venv\Scripts\Activate.ps1
-    pip install -r requirements.txt
+    python -m pip install -r requirements.txt
+
+On Linux x86_64 with CPython 3.12, the verified alternative is:
+
+    python -m pip install --only-binary=:all: --require-hashes -r requirements-linux-x86_64-py312.lock
 
 ## 2. Dataset
 
@@ -38,7 +42,7 @@ The main model code lives in src/. The Streamlit app uses the same feature and m
 
 ## 4. Extra experiments
 
-The extended-validation/ folder contains the experiments I used to check the main result:
+The extended-validation/ folder contains supporting experiments for the original benchmark:
 
     python extended-validation/src/model_comparison.py
     python extended-validation/src/feature_ablation.py
@@ -56,14 +60,14 @@ These are separate from the main inference path so that the core project stays e
 
     pytest -q
 
-GitHub Actions also checks that the Python files compile and that the tests pass.
+GitHub Actions also verifies the registered evidence, compiles Python sources, checks lint and records branch coverage. The container, browser and reliability workloads have separate workflows.
 
 ## 6. Streamlit app
 
     streamlit run app.py
 
-The app trains the console model bundle and lets you try individual machine observations.
+The AI4I workspace trains its model bundle on first use and retains it in memory for the running Streamlit process. The research workspace uses registered evidence without training.
 
 ## Reporting
 
-When I record a model number, I try to include the dataset, split, threshold and the main limitation with it. The AI4I dataset is synthetic, so benchmark results should not be presented as real factory performance.
+Record the dataset, split, threshold and main limitation with each model result. The current risk script writes `reports/risk_model_recheck.md` separately from the original report. The AI4I dataset is synthetic, so benchmark results should not be presented as real factory performance.

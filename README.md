@@ -55,6 +55,8 @@ python -m research.verify_evidence
 python -m streamlit run app.py
 ```
 
+On Linux x86_64 with CPython 3.12, install using `python -m pip install --only-binary=:all: --require-hashes -r requirements-linux-x86_64-py312.lock` to match the tested maintenance environment. See [dependency reproducibility](docs/dependency_reproducibility.md) for platform limitations.
+
 The research dashboard uses committed evidence and does not need the raw datasets. The AI4I workspace may download its dataset and train models on first use.
 
 For the dashboard and local API together:
@@ -96,7 +98,7 @@ The calibrated model reports the following on the seed-42 stratified 80/20 split
 
 Across five stratified splits, mean PR-AUC is 0.881 ± 0.025 and mean F1 is 0.836 ± 0.057. These are snapshot classification results, not forecasts of real machine failure.
 
-To reproduce the original model:
+To rerun the model pipeline on the current branch:
 
 ```bash
 python scripts/download_dataset.py
@@ -107,6 +109,8 @@ python src/risk_model.py
 python src/explain_model.py
 python extended-validation/src/model_comparison.py
 ```
+
+The current risk script writes a separate retrospective recheck rather than replacing the archived risk report. For exact historical settings, use the archived revision and environment.
 
 See the [risk model report](reports/risk_model.md), [reproducibility audit](docs/reproducibility_audit.md) and [extended experiments](extended-validation/README.md).
 
@@ -140,4 +144,4 @@ Nichit, S. (2026). *AERIS: Machine Health Intelligence* (Version 0.2.0) [Compute
 
 [ORCID](https://orcid.org/0009-0000-6993-7561) · [Citation metadata](CITATION.cff) · [Earlier release v0.1.0](https://doi.org/10.5281/zenodo.24522637) · [All versions](https://doi.org/10.5281/zenodo.24522636)
 
-The DOI identifies the archived software, not a peer-reviewed paper. The main branch contains later documentation and manuscript work. The code is MIT licensed; third-party materials retain their applicable terms. See [DATA_LICENSE.md](DATA_LICENSE.md) and [publication details](docs/publication.md).
+The DOI identifies the archived software, not a peer-reviewed paper. The main branch includes subsequent security, dependency, testing, documentation and manuscript changes. It is not a new archived release. The code is MIT licensed; third-party materials retain their applicable terms. See [DATA_LICENSE.md](DATA_LICENSE.md) and [publication details](docs/publication.md).

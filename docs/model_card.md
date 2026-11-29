@@ -1,10 +1,10 @@
-# Model Notes
+# AI4I classification model card
 
 ## What this project is
 
-AERIS is a BTech project where I am experimenting with a small predictive-maintenance pipeline using the AI4I 2020 dataset.
+This model card covers the AI4I classification component of AERIS, not the bearing diagnostics or telemetry review system.
 
-It currently covers:
+The component covers:
 
 - binary machine-failure prediction
 - calibrated risk scores
@@ -14,7 +14,7 @@ It currently covers:
 
 ## What it is not
 
-I would not use this model for:
+The model is not validated for:
 
 - real maintenance decisions
 - safety-critical control
@@ -62,13 +62,15 @@ The failure-mode flags are target-side information, so using them for the main p
 
 The main metric is average precision / PR-AUC because the failure class is small.
 
-The current seed-42 result is:
+The archived seed-42 result is:
 
 - PR-AUC: 0.899
 - Precision @ 0.50: 0.965
 - Recall @ 0.50: 0.809
 - F1 @ 0.50: 0.880
 - Brier score: 0.0075
+
+Generator-rule baselines outperform the learned classifier at the fixed threshold in the [AI4I research comparison](../research/AI4I_FINDINGS.md). The reported classifier scores do not establish superiority over the dataset's generator rules.
 
 ## Limitations
 
@@ -83,7 +85,7 @@ The current seed-42 result is:
 
 ## Checks in the repo
 
-I also included:
+Supporting checks include:
 
 - bootstrap intervals
 - split-sensitivity checks
