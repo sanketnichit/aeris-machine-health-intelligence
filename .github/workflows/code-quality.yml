@@ -36,12 +36,10 @@ jobs:
             if [ "$status" -ne 1 ]; then exit "$status"; fi
           }
           cat quality-evidence/formatting.txt
-      - name: Enforce formatting for API and storage modules
-        run: python -m ruff format --check src/api.py src/telemetry_store.py
+      - name: Enforce formatting for API, storage and monitoring modules
+        run: python -m ruff format --check src/api.py src/telemetry_store.py src/telemetry_contract.py src/incidents.py src/monitor_worker.py src/monitoring.py
       - name: Check maintained documentation links
         run: python scripts/check_doc_links.py
-      - name: Prepare next formatting patch
-        run: python scripts/format_review.py
       - name: Run tests with branch coverage
         run: |
           python -m coverage run --branch --source=src,research -m pytest -q
