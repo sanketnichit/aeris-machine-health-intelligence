@@ -10,7 +10,7 @@ The project compares methods across simulated and laboratory datasets, including
 
 **Licensing scope:** MIT covers the original project code, not third-party datasets or protected derived material. MFPT and Paderborn evidence remains subject to the applicable source terms where relevant; redistribution clarification is outstanding. See [dataset terms](DATA_LICENSE.md) and the [evidence rights inventory](docs/evidence_rights_inventory.md).
 
-Development and documentation involved substantial AI assistance. See the [publication record](docs/publication.md) for the release provenance and research scope.
+AI tools were used in development, testing and documentation. See the [publication record](docs/publication.md) for development provenance and research scope.
 
 ## Research
 
