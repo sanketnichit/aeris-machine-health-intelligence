@@ -12,3 +12,9 @@ python -m coverage report -m
 ```
 
 The initial formatting report is informational. Format files in small reviewed changes rather than rewriting historical experiment scripts in bulk. The coverage report is a baseline, not a scientific validation result or a minimum coverage guarantee. Historical workflows and archived source revisions remain intact.
+
+## Baseline (29 November 2026)
+
+[Code-quality run 46266062330](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46266062330), revision a07b7a64867d2a72f4d0b37c5375b05781e97488: 441 tests passed, three warnings; combined statement/branch coverage across src and research was 65%. Ruff reported 184 files requiring formatting and 10 already formatted. API and telemetry-store coverage were 77% and 85%, respectively. These values apply only to the cited revision.
+
+The workflow produces a proposed Ruff patch for the API and telemetry store. It checks AST equivalence and leaves the checkout unchanged; review the patch before applying it. No historical experiment scripts are reformatted by this process.

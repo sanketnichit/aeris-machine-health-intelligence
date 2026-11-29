@@ -147,3 +147,66 @@ def test_invalid_json_does_not_echo_decoder_details(service):
         urlopen(request, timeout=5)
     assert exc.value.code == 400
     assert json.load(exc.value) == {"error": "Invalid request body"}
+
+
+@pytest.mark.parametrize("token", ["short", "a" * 31, "a" * 32 + " ", "é" * 32, 42])
+def test_invalid_api_token(token):
+    with pytest.raises(ValueError, match="API token"):
+        make_server(port=0, token=token)
+
+
+def test_token_protects_reads_and_writes(tmp_path):
+    token = "a" * 32
+    with make_server(port=0, database=tmp_path / "auth.sqlite3", token=token) as server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        url = f"http://127.0.0.1:{server.server_port}"
+        try:
+            for route in ("/health", "/v1/schema", "/v1/evidence"):
+                with urlopen(url + route, timeout=5) as response:
+                    assert response.status == 200
+
+            for headers in ({}, {"Authorization": "Bearer " + "b" * 32}):
+                for route, data in (
+                    ("/v1/assets", None),
+                    ("/v1/telemetry/ingest", json.dumps(batch()).encode()),
+                ):
+                    request = Request(url + route, data=data, headers=headers)
+                    with pytest.raises(HTTPError) as exc:
+                        urlopen(request, timeout=5)
+                    assert exc.value.code == 401
+
+            headers = {"Authorization": "Bearer " + token, "Content-Type": "application/json"}
+            payload = {"asset_id": "bearing-1", "name": "Demo",
+                       "expected_measurements": ["horizontal_vibration_rms"]}
+            with urlopen(Request(url + "/v1/assets", data=json.dumps(payload).encode(),
+                                 headers=headers), timeout=5) as response:
+                assert response.status == 200
+            with urlopen(Request(url + "/v1/telemetry/ingest",
+                                 data=json.dumps(batch()).encode(),
+                                 headers=headers), timeout=5) as response:
+                assert json.load(response)["inserted"] == 1
+            with urlopen(Request(url + "/v1/assets", headers=headers), timeout=5) as response:
+                assert json.load(response)["assets"][0]["asset_id"] == "bearing-1"
+        finally:
+            server.shutdown()
+            thread.join(timeout=5)
+
+
+def test_evidence_endpoint_fails_closed(service, monkeypatch):
+    from src import api
+
+    with urlopen(service + "/v1/evidence", timeout=5) as response:
+        assert response.status == 200
+
+    def reject(_):
+        raise ValueError("unverified")
+
+    monkeypatch.setattr(api, "verify", reject)
+    monkeypatch.setattr(api, "EVIDENCE_CACHE_SECONDS", 0)
+    # Force refresh of the existing entry, independent of wall-clock timing.
+    monkeypatch.setattr(api.EvidenceCache, "fingerprint", lambda self: ("changed",))
+    with pytest.raises(HTTPError) as exc:
+        urlopen(service + "/v1/evidence", timeout=5)
+    assert exc.value.code == 503
+    assert json.load(exc.value) == {"error": "Evidence integrity unavailable"}
