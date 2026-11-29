@@ -269,20 +269,8 @@ def bootstrap(strata, field, draws=10_000, seed=20261129):
     }
 
 
-def analyze(fixture, draws=10_000):
-    """Descriptive synthetic report; never a confirmatory pass or authorization."""
-    if type(draws) is not int or not 100 <= draws <= 100_000:
-        raise ValueError("invalid bootstrap draw count")
-    rows = validate(fixture)
-    strata = specimen_metrics(rows)
-    metrics = {f: bootstrap(strata, f, draws) for f in (
-        "unsupported_delta", "partial_delta", "coverage_delta", "coverage"
-    )}
-    missing = sum(not has_ref for _, _, has_ref, _ in rows) / len(rows)
-    sensitivity = [
-        mean(mean(r[f] for r in strata[c]) for c in CLASSES)
-        for f in ("missing_low", "missing_high")
-    ]
+def decision_gate(metrics, missing, sensitivity):
+    """Provisional synthetic decision logic shared with the planning simulator."""
     u, p, d, c = (metrics[k] for k in (
         "unsupported_delta", "partial_delta", "coverage_delta", "coverage"
     ))
@@ -303,6 +291,24 @@ def analyze(fixture, draws=10_000):
     else:
         status = "fail"
         reason = "joint provisional success criteria not met"
+    return status, reason
+
+
+def analyze(fixture, draws=10_000):
+    """Descriptive synthetic report; never a confirmatory pass or authorization."""
+    if type(draws) is not int or not 100 <= draws <= 100_000:
+        raise ValueError("invalid bootstrap draw count")
+    rows = validate(fixture)
+    strata = specimen_metrics(rows)
+    metrics = {f: bootstrap(strata, f, draws) for f in (
+        "unsupported_delta", "partial_delta", "coverage_delta", "coverage"
+    )}
+    missing = sum(not has_ref for _, _, has_ref, _ in rows) / len(rows)
+    sensitivity = [
+        mean(mean(r[f] for r in strata[c]) for c in CLASSES)
+        for f in ("missing_low", "missing_high")
+    ]
+    status, reason = decision_gate(metrics, missing, sensitivity)
     return {
         "scope": "synthetic_fixture_only", "confirmatory_authorized": False,
         "status": status, "reason": reason, "specimens": len(fixture["specimens"]),
