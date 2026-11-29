@@ -10,6 +10,7 @@ Run: streamlit run app.py
 from __future__ import annotations
 
 from pathlib import Path
+from typing import TYPE_CHECKING
 import urllib.error
 import urllib.request
 
@@ -17,6 +18,10 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from src.evidence_console import render_evidence
+
+if TYPE_CHECKING:
+    from sklearn.compose import ColumnTransformer
+    from sklearn.ensemble import HistGradientBoostingClassifier
 
 
 ROOT = Path(__file__).resolve().parent

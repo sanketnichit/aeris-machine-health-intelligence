@@ -24,7 +24,10 @@ jobs:
           python -m pip install ruff==0.11.13 coverage==7.13.3
           python -m pip check
       - name: Check for syntax and undefined names
-        run: python -m ruff check --select E9,F63,F7,F82 app.py src research scripts tests extended-validation/src
+        run: |
+          mkdir -p quality-evidence
+          set -o pipefail
+          python -m ruff check --select E9,F63,F7,F82 app.py src research scripts tests extended-validation/src | tee quality-evidence/lint.txt
       - name: Record formatting baseline
         run: |
           mkdir -p quality-evidence
