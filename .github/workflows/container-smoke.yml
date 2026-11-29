@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - Dockerfile
+      - requirements.txt
+      - constraints-linux-py312.txt
       - .dockerignore
       - compose.yaml
       - src/api.py

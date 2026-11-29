@@ -12,6 +12,8 @@ on:
       - src/incidents.py
       - compose.yaml
       - Dockerfile
+      - requirements.txt
+      - constraints-linux-py312.txt
       - scripts/demo_fleet.py
       - scripts/fleet_browser_smoke.py
       - .github/workflows/fleet-browser.yml

@@ -15,6 +15,8 @@ on:
       - scripts/reliability_smoke.py
       - scripts/telemetry_backup.py
       - Dockerfile
+      - requirements.txt
+      - constraints-linux-py312.txt
       - compose.yaml
       - .github/workflows/reliability-smoke.yml
 permissions:
