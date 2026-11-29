@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - requirements.txt
+      - requirements-linux-x86_64-py312.lock
       - constraints-linux-py312.txt
       - scripts/build_dependency_lock.py
       - .github/workflows/dependency-lock.yml
@@ -29,6 +30,8 @@ jobs:
           python -m pip download --only-binary=:all: -r requirements.txt -c constraints-linux-py312.txt -d wheelhouse
       - name: Generate wheel hashes
         run: python scripts/build_dependency_lock.py --wheelhouse wheelhouse --constraints constraints-linux-py312.txt --output lock-evidence/requirements-linux-x86_64-py312.lock
+      - name: Compare generated and committed lock
+        run: diff -u requirements-linux-x86_64-py312.lock lock-evidence/requirements-linux-x86_64-py312.lock
       - name: Verify offline installation
         run: |
           python -m venv .lock-venv
