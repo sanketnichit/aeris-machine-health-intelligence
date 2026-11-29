@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-TARGETS = ("src/api.py", "src/telemetry_store.py")
+TARGETS = ("src/telemetry_contract.py", "src/incidents.py", "src/monitor_worker.py", "src/monitoring.py")
 
 
 def main():
@@ -34,7 +34,7 @@ def main():
     encoded = base64.b64encode(output.read_bytes()).decode("ascii")
     for start in range(0, len(encoded), 120):
         print("FORMAT_PATCH " + encoded[start:start + 120])
-    print("AST equivalence checked for both files.")
+    print("AST equivalence checked for every selected file.")
 
 
 if __name__ == "__main__":
