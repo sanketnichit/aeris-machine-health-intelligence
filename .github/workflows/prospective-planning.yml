@@ -1,0 +1,44 @@
+name: Prospective planning simulation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - research/prospective_bearing_power.py
+      - research/prospective_bearing_analysis.py
+      - .github/workflows/prospective-planning.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-planning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies
+        run: python -m pip install --only-binary=:all: --require-hashes -r requirements-linux-x86_64-py312.lock
+      - name: Run synthetic planning tests
+        run: python -m pytest -q tests/test_prospective_bearing_analysis.py tests/test_prospective_bearing_power.py
+      - name: Run hypothetical planning grid
+        run: |
+          mkdir -p planning-output
+          for scenario in illustrative weak_effect high_dependence missing_reference coverage_loss null; do
+            python -m research.prospective_bearing_power --scenario "$scenario" > "planning-output/$scenario.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path("planning-output").glob("*.json")):
+              report = json.loads(path.read_text())
+              print(path.stem, [(r["evaluation_specimens"], r["status_counts"]) for r in report["results"]])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hypothetical-planning-reports
+          path: planning-output/
