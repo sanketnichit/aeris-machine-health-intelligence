@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 from fractions import Fraction
+import math
 import io
 import json
 from pathlib import Path
@@ -19,6 +20,7 @@ from research.prospective_bearing_analysis import (
 )
 from research.prospective_pilot_intake import inspect, safe_file, waveform_qc
 from src.common_mode import common_mode_guard
+from src.order_breakpoints import verify_breakpoints
 
 INPUT_RATE = 25600
 ORDERS = ("inner", "outer", "ball")
@@ -121,7 +123,25 @@ def guard(spectra, p, s, orders, budget, common):
     numerical_lo = Fraction.from_float(float(interval[0])) * primary
     numerical_hi = Fraction.from_float(float(interval[1])) * primary
     if numerical_lo > exact_lo or numerical_hi < exact_hi:
-        return outcome("invalid"), "oracle_endpoint_undercoverage"
+        # Ordinary endpoint rounding can miss by a few representable steps.
+        # Recheck the enlarged interval, never reuse a decision on the
+        # narrower interval. A material discrepancy fails closed.
+        lo, hi = map(float, interval)
+        for _ in range(4):
+            lo = math.nextafter(lo, -math.inf)
+            hi = math.nextafter(hi, math.inf)
+        if Fraction.from_float(lo) * primary > exact_lo or Fraction.from_float(hi) * primary < exact_hi:
+            return outcome("invalid"), "oracle_endpoint_undercoverage"
+        anchor_scale = lo + (hi - lo) / 2
+        anchor = {k: v * anchor_scale for k, v in centers.items()}
+        scale_interval = (
+            min(1., math.nextafter(lo / anchor_scale, -math.inf)),
+            max(1., math.nextafter(hi / anchor_scale, math.inf)),
+        )
+        checked = verify_breakpoints(*spectra, anchor, scale_interval, TOL, FLOOR, MARGIN)
+        result = {**result, **checked, "anchor_scale": anchor_scale,
+                  "intersection": (lo, hi), "scale_interval": scale_interval,
+                  "reason": "outward_endpoint_recheck:" + checked["reason"]}
     if result["suggestion"] is not None:
         anchor = {k: v * result["anchor_scale"] for k, v in centers.items()}
         if point(spectra, anchor)["label"] != result["suggestion"]:
