@@ -166,3 +166,20 @@ def test_healthy_false_suggestion_is_in_all_suggestion_error():
     assert stats["healthy_false_fraction"] == 1 / 16
     assert stats["retained_damaged_error"] == 0
     assert stats["all_suggestion_error"] > 0
+
+
+def test_cli_json_report(tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    path = tmp_path / "synthetic.json"
+    path.write_text(json.dumps(fixture()), encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, "-m", "research.prospective_bearing_analysis", str(path), "--draws", "100"],
+        check=True, capture_output=True, text=True,
+    )
+    report = json.loads(result.stdout)
+    assert report["scope"] == "synthetic_fixture_only"
+    assert report["confirmatory_authorized"] is False
+    assert len(report["per_specimen"]) == 24
