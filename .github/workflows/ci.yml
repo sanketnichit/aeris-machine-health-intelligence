@@ -25,3 +25,12 @@ jobs:
         run: python -m research.verify_evidence
       - name: Run tests
         run: pytest -q
+      - name: Report matched synthetic comparison
+        run: |
+          python -m research.prospective_reference_comparison --spectral > matched-synthetic-report.json
+          python -c "import json; r=json.load(open('matched-synthetic-report.json')); print(json.dumps({k:v for k,v in r.items() if k!='rows'}, indent=2, sort_keys=True))"
+      - name: Retain synthetic comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: matched-synthetic-report
+          path: matched-synthetic-report.json

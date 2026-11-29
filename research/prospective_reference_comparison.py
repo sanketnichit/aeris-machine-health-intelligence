@@ -179,9 +179,38 @@ def synthetic_spectral_audit():
             "unsupported_acceptance": sum(d["state"] == "accepted" and
                                           not d["contains_injected_reference"] for d in outcomes),
         }
+    transitions = {}
+    for scenario in ("aligned", "shared_bias", "differential"):
+        paired = [row for row in rows if row["scenario"] == scenario]
+        cells = {}
+        for row in paired:
+            marginal, shared = (row["methods"][name] for name in ("marginal_total", "shared"))
+            key = marginal["state"] + "->" + shared["state"]
+            cells[key] = cells.get(key, 0) + 1
+        transitions[scenario] = {
+            "state_transitions": cells,
+            "label_disagreements_when_both_accept": sum(
+                row["methods"]["marginal_total"]["state"] == "accepted"
+                and row["methods"]["shared"]["state"] == "accepted"
+                and row["methods"]["marginal_total"]["label"] != row["methods"]["shared"]["label"]
+                for row in paired
+            ),
+            "marginal_accept_shared_conflict": sum(
+                row["methods"]["marginal_total"]["state"] == "accepted"
+                and row["methods"]["shared"]["state"] == "conflict"
+                for row in paired
+            ),
+            "marginal_accept_shared_conflict_with_reference_in_marginal": sum(
+                row["methods"]["marginal_total"]["state"] == "accepted"
+                and row["methods"]["shared"]["state"] == "conflict"
+                and row["methods"]["marginal_total"]["contains_injected_reference"]
+                for row in paired
+            ),
+        }
     return {"scope": "synthetic_matched_spectral_comparison_only",
             "physical_calibration_verified": False, "confirmatory_authorized": False,
-            "waveforms": 18, "paired_scenarios": len(rows), "methods": counts, "rows": rows}
+            "waveforms": 18, "paired_scenarios": len(rows), "methods": counts,
+            "marginal_to_shared": transitions, "rows": rows}
 
 
 if __name__ == "__main__":

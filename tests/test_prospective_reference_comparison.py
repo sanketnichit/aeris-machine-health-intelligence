@@ -86,6 +86,12 @@ def test_synthetic_spectral_audit_reports_all_scenarios():
     for counts in report["methods"].values():
         assert sum(counts["states"].values()) == 54
     assert report["methods"]["shared"]["states"]["conflict"] == 18
+    for comparison in report["marginal_to_shared"].values():
+        assert sum(comparison["state_transitions"].values()) == 18
+        assert comparison["label_disagreements_when_both_accept"] == 0
+    for scenario in ("aligned", "shared_bias"):
+        assert all(key.split("->")[0] == key.split("->")[1]
+                   for key in report["marginal_to_shared"][scenario]["state_transitions"])
     for row in report["rows"]:
         if row["scenario"] in ("aligned", "shared_bias"):
             assert row["methods"]["shared"] == row["methods"]["marginal_total"]
