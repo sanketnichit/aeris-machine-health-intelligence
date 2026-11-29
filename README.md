@@ -1,12 +1,14 @@
 # AERIS: Machine Health Intelligence
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24533914.svg)](https://doi.org/10.5281/zenodo.24533914) [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24533914.svg)](https://doi.org/10.5281/zenodo.24533914) [![Code license: MIT](https://img.shields.io/badge/Code%20license-MIT-blue.svg)](LICENSE)
 
 AERIS is a predictive-maintenance research prototype that started as a B.Tech project using the AI4I 2020 dataset. It now includes remaining useful life (RUL) forecasting, bearing vibration analysis, uncertainty-aware diagnostics and a local telemetry dashboard.
 
 The project compares methods across simulated and laboratory datasets, including cases where a method fails to transfer or where the available evidence is insufficient to make a diagnosis.
 
 [Live demo](https://aeris-machine-health-intelligence.streamlit.app/) · [Release v0.2.0](https://github.com/sanketnichit/aeris-machine-health-intelligence/releases/tag/v0.2.0) · [Zenodo archive](https://doi.org/10.5281/zenodo.24533914) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md)
+
+**Licensing scope:** MIT covers the original project code, not third-party datasets or protected derived material. MFPT and Paderborn evidence remains subject to the applicable source terms where relevant; redistribution clarification is outstanding. See [dataset terms](DATA_LICENSE.md) and the [evidence rights inventory](docs/evidence_rights_inventory.md).
 
 Development and documentation involved substantial AI assistance. See the [publication record](docs/publication.md) for the release provenance and research scope.
 
@@ -144,4 +146,4 @@ Nichit, S. (2026). *AERIS: Machine Health Intelligence* (Version 0.2.0) [Compute
 
 [ORCID](https://orcid.org/0009-0000-6993-7561) · [Citation metadata](CITATION.cff) · [Earlier release v0.1.0](https://doi.org/10.5281/zenodo.24522637) · [All versions](https://doi.org/10.5281/zenodo.24522636)
 
-The DOI identifies the archived software, not a peer-reviewed paper. The main branch includes subsequent security, dependency, testing, documentation and manuscript changes. It is not a new archived release. The code is MIT licensed; third-party materials retain their applicable terms. See [DATA_LICENSE.md](DATA_LICENSE.md) and [publication details](docs/publication.md).
+The DOI identifies the archived software, not a peer-reviewed paper. The main branch includes subsequent security, dependency, testing, documentation and manuscript changes (see the [maintenance review](docs/maintenance_review.md)). It is not a new archived release. The code is MIT licensed; third-party materials retain their applicable terms. See [DATA_LICENSE.md](DATA_LICENSE.md) and [publication details](docs/publication.md).
