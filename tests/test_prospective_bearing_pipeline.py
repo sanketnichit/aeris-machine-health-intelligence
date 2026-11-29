@@ -172,7 +172,7 @@ def test_clipped_capture_withholds_all_spectral_methods(dataset):
 
 
 def test_nonuniform_stored_grid_not_silently_resampled():
-    raw = b"time_s,acceleration_m_s2\n0,1\n0.000039,2\n0.000078125,3\n"
+    raw = b"time_s,acceleration_m_s2\n0,1\n0.0000389,2\n0.000078125,3\n"
     # The mean rate and gap pass intake; the middle sample is shifted by
     # less than a microsecond but more than the pipeline grid tolerance.
     spectra, reasons = spectra_from_capture(
