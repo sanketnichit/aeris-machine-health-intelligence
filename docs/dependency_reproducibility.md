@@ -16,3 +16,5 @@ The separate [dependency audit](../.github/workflows/dependency-audit.yml) check
 ## Security update (29 November 2026)
 
 [Dependency audit 46265475502](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46265475502) reported 42 advisories affecting Pillow 12.3.0 and listed Pillow 13.0.0 as the fixed version. The maintenance constraints now request 13.0.0. Compatibility and the repeat audit must pass before treating the update as validated. The published release remains unchanged.
+
+The first Pillow update passed the advisory scan but failed dependency resolution because Streamlit 1.64.0 requires Pillow below 13. Streamlit 1.67.0 declares Pillow >=9.2.0 and <14 in its [versioned package configuration](https://github.com/streamlit/streamlit/blob/1.67.0/lib/pyproject.toml). Both current dependency files now request Streamlit 1.67.0. Integration tests must confirm the upgrade; the original archived environment is unchanged.
