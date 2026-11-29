@@ -180,3 +180,82 @@ def test_nonuniform_stored_grid_not_silently_resampled():
     )
     assert spectra is None
     assert reasons == ["nonuniform_synthetic_timebase"]
+
+
+@pytest.mark.parametrize("rpm,label", [(900, "inner"), (1200, "outer"), (1800, "inner"), (2100, "outer")])
+def test_clean_and_noisy_signals_at_new_speeds(tmp_path, rpm, label):
+    t = np.arange(3 * INPUT_RATE) / INPUT_RATE
+    rng = np.random.default_rng(20261129)
+    frequency = rpm / 60 * ORDERS[label]
+    x = (1 + .7 * np.cos(2 * np.pi * frequency * t)) * np.sin(
+        2 * np.pi * 3200 * t
+    ) + .05 * rng.normal(size=t.size)
+    raw = ("time_s,acceleration_m_s2\n" + "".join(
+        f"{a:.12f},{b:.9f}\n" for a, b in zip(t, x)
+    )).encode()
+    (tmp_path / "signal.csv").write_bytes(raw)
+    row = {"record_id": "stress", "acquired": True, "path": "signal.csv",
+           "sha256": hashlib.sha256(raw).hexdigest(), "p_rpm": rpm, "s_rpm": rpm}
+    decisions, spectra, _ = score_blind(row, tmp_path, POLICY, BUDGET, ORDERS)
+    assert decisions["point"]["label"] == label
+    assert spectra is not None
+    # Conservative abstention is permitted; never require acceptance at a
+    # particular speed just to satisfy an invented fixture.
+    for method in ("zero_common", "shared"):
+        assert decisions[method]["state"] in ("accepted", "abstain")
+        if decisions[method]["state"] == "accepted":
+            assert decisions[method]["label"] == label
+
+
+def test_competing_orders_withhold_point_and_guards(tmp_path):
+    t = np.arange(3 * INPUT_RATE) / INPUT_RATE
+    envelope = 1 + .3 * np.cos(2 * np.pi * 25 * ORDERS["inner"] * t)
+    envelope += .3 * np.cos(2 * np.pi * 25 * ORDERS["outer"] * t)
+    x = envelope * np.sin(2 * np.pi * 3200 * t)
+    raw = ("time_s,acceleration_m_s2\n" + "".join(
+        f"{a:.12f},{b:.9f}\n" for a, b in zip(t, x)
+    )).encode()
+    (tmp_path / "competing.csv").write_bytes(raw)
+    row = {"record_id": "competing", "acquired": True, "path": "competing.csv",
+           "sha256": hashlib.sha256(raw).hexdigest(), "p_rpm": 1500, "s_rpm": 1500}
+    decisions, spectra, _ = score_blind(row, tmp_path, POLICY, BUDGET, ORDERS)
+    assert spectra is not None
+    assert all(d["state"] == "abstain" for d in decisions.values())
+
+
+def test_agreement_with_shared_bias_is_not_reference_validity(dataset):
+    from research import prospective_bearing_pipeline as pipeline
+
+    root, manifest, _ = dataset
+    row = {k: manifest["captures"][1][k] for k in BLIND_FIELDS}
+    row.update(p_rpm=1530, s_rpm=1530)
+    budget = {"a": .005, "b": .005, "c": .03}
+    _, spectra, _ = score_blind(row, root, POLICY, budget, ORDERS)
+    assert spectra is not None
+    ref = pipeline.reference_interval([1499.9, 1500.1])
+    from research.prospective_bearing_analysis import relation
+
+    assert relation(pipeline.feasible_reference(1530, 1530, .005, .005, 0), ref) == "disjoint"
+    assert relation(pipeline.feasible_reference(1530, 1530, .005, .005, .03), ref) == "full"
+
+
+def test_numerical_undercoverage_never_accepts(dataset, monkeypatch):
+    from research import prospective_bearing_pipeline as pipeline
+
+    root, manifest, _ = dataset
+    row = {k: manifest["captures"][1][k] for k in BLIND_FIELDS}
+    original_guard = pipeline.common_mode_guard
+
+    def narrowed(*args):
+        result = original_guard(*args)
+        if args[6]:
+            return {**result, "intersection": (1., 1.)}
+        return result
+
+    monkeypatch.setattr(pipeline, "common_mode_guard", narrowed)
+    decisions, spectra, reasons = score_blind(row, root, POLICY, BUDGET, ORDERS)
+    assert spectra is not None
+    assert decisions["point"]["label"] == "inner"
+    assert decisions["zero_common"]["label"] == "inner"
+    assert decisions["shared"]["state"] == "invalid"
+    assert "shared:oracle_endpoint_undercoverage" in reasons

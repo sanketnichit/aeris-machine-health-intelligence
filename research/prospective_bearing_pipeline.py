@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+from fractions import Fraction
 import io
 import json
 from pathlib import Path
@@ -112,6 +113,15 @@ def guard(spectra, p, s, orders, budget, common):
         return outcome("invalid"), "oracle_conflict_disagreement"
     if exact is None:
         return outcome("conflict"), result["reason"]
+    # A nonempty floating-point interval is insufficient if it omits a
+    # portion of the independently derived decimal-rational feasible set.
+    # Check the actual represented endpoints, without an arbitrary tolerance.
+    exact_lo, exact_hi = exact
+    primary = positive(p)
+    numerical_lo = Fraction.from_float(float(interval[0])) * primary
+    numerical_hi = Fraction.from_float(float(interval[1])) * primary
+    if numerical_lo > exact_lo or numerical_hi < exact_hi:
+        return outcome("invalid"), "oracle_endpoint_undercoverage"
     if result["suggestion"] is not None:
         anchor = {k: v * result["anchor_scale"] for k, v in centers.items()}
         if point(spectra, anchor)["label"] != result["suggestion"]:
