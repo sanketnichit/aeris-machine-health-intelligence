@@ -7,3 +7,7 @@ Each workflow retains its original name, timeout, test selection, experiment com
 Other research workflows remain separate. Many acquire different datasets, use different resource limits or preserve experiment-specific preprocessing. Consolidate those only after comparing their commands and verifying equivalent outputs. Published experiment run links and registered evidence are not rewritten when a maintenance workflow runs.
 
 The current branch includes dependency security updates. Reproducing an archived experiment exactly requires the recorded source revision and archived environment rather than assuming that a current workflow uses the historical dependency versions.
+
+## MFPT acquisition
+
+All ten MFPT workflows use the same pinned source inventory, download destination and curl limits. The [shared acquisition action](../.github/actions/mfpt-acquire/action.yml) retains those commands verbatim. Each caller still creates its own evidence directory and retains its own test selection, optional evidence verification, experiment command, environment capture, revision capture, timeout and artifact name. The shared action triggers the ten workflows when changed. Existing evidence and publication records remain unchanged.

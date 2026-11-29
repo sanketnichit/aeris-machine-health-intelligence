@@ -1,0 +1,19 @@
+name: Acquire pinned MFPT recordings
+description: Retrieve the existing fixed source inventory using bounded downloads.
+runs:
+  using: composite
+  steps:
+    - name: Acquire recordings
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/mfpt"
+        python - <<'PY'
+        import os
+        from pathlib import Path
+        import subprocess
+        from research.mfpt_transfer import FILES, BASE
+        for name,kind in FILES:
+            path=Path(os.environ["RUNNER_TEMP"])/"mfpt"/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            subprocess.run(["curl","--fail","--location","--retry","2","--max-time","60","--max-filesize","20000000",BASE+name,"-o",str(path)],check=True)
+        PY

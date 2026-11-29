@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/research-mfpt-robustness.yml
+      - .github/actions/mfpt-acquire/action.yml
 permissions:
   contents: read
 jobs:
@@ -21,19 +22,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q tests/test_mfpt_robustness.py tests/test_mfpt_transfer.py
-      - name: Acquire pinned source recordings
-        run: |
-          mkdir -p "$RUNNER_TEMP/mfpt" mfpt-robustness-evidence
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          import subprocess
-          from research.mfpt_transfer import FILES, BASE
-          for name,kind in FILES:
-              path=Path(os.environ["RUNNER_TEMP"])/"mfpt"/name
-              path.parent.mkdir(parents=True,exist_ok=True)
-              subprocess.run(["curl","--fail","--location","--retry","2","--max-time","60","--max-filesize","20000000",BASE+name,"-o",str(path)],check=True)
-          PY
+      - name: Prepare evidence directory
+        run: mkdir -p mfpt-robustness-evidence
+      - uses: ./.github/actions/mfpt-acquire
       - name: Execute frozen robustness audit
         run: |
           python -m research.mfpt_robustness "$RUNNER_TEMP/mfpt" --output mfpt-robustness-evidence/summary.json
