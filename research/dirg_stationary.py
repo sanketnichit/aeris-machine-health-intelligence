@@ -72,7 +72,9 @@ def inventory(archive):
             raise ValueError("unsafe member path")
         if info.is_dir():
             continue
-        if path.suffix.lower() != ".mat":
+        # The pinned archive contains a separate filename index, not a signal.
+        # Exclude only this explicitly observed MAT basename; unknown MATs fail.
+        if path.name == "FileNames.mat" or path.suffix.lower() != ".mat":
             ignored.append(info.filename)
             continue
         name = path.name

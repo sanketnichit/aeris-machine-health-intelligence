@@ -63,3 +63,10 @@ python -m research.dirg_order_transfer data/dirg/VariableSpeedAndLoad.zip > data
 ```
 
 Report correct and wrong damaged suggestions, healthy false suggestions, abstentions, and per-speed counts. Compare detection coverage with the statistical baseline on the same record IDs, distinguishing anomaly detection from localization. No claims of specimen-independent performance or independent speed validation. Synthetic regression tests exercise the 500 Hz nominal operating point before source-data results are available. The existing download workflow is left untouched to avoid starting a second 1.6 GB acquisition while it is running.
+
+
+## First archive intake and retry (30 November 2026)
+
+[Run 46412425365](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46412425365) downloaded the complete 1.52 GiB ZIP and passed the publisher MD5 check. The intake stopped on the auxiliary basename `FileNames.mat` before evaluating any vibration signal. The revised inventory excludes this specific metadata file, records it in the ignored-member list and continues rejecting other unexpected MAT filenames. Its contents are not used as labels or features. Exact expected vibration-record names, shapes and matrix keys remain mandatory; further discrepancies will be investigated explicitly.
+
+The revised workflow prints the archive inventory and runs both exploratory comparators using one download. It checks archive fingerprints and paired record identities before reporting joint flag counts, stratified by healthy/damaged condition. A statistical alarm and a nonempty order suggestion are treated as binary flags for this comparison only; they are not equivalent localization decisions. The order-specific correctness and abstention metrics remain separate. No thresholds, features, speed intervals or selection rules were changed in response to the intake error. Real-data results are still pending.

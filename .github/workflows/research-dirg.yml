@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - research/dirg_stationary.py
+      - research/dirg_order_transfer.py
       - .github/workflows/research-dirg.yml
   workflow_dispatch:
 
@@ -29,6 +30,12 @@ jobs:
           curl --fail --location --retry 2 --connect-timeout 30 --max-time 1200 --output data/dirg/VariableSpeedAndLoad.zip 'https://zenodo.org/records/3559553/files/VariableSpeedAndLoad.zip?download=1'
       - name: Inspect archive and evaluate baseline
         run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile('data/dirg/VariableSpeedAndLoad.zip') as archive:
+              for info in archive.infolist():
+                  print(repr(info.filename), info.file_size)
+          PY
           python -m research.dirg_stationary data/dirg/VariableSpeedAndLoad.zip > data/dirg/stationary_report.json
           python - <<'PY'
           import json
@@ -37,8 +44,50 @@ jobs:
           del report['baseline']['folds']
           print(json.dumps(report, indent=2))
           PY
+      - name: Evaluate direct-spectrum comparator
+        run: |
+          python -m research.dirg_order_transfer data/dirg/VariableSpeedAndLoad.zip > data/dirg/order_report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          statistical = json.loads(Path('data/dirg/stationary_report.json').read_text())
+          order = json.loads(Path('data/dirg/order_report.json').read_text())
+          if statistical['archive_sha256'] != order['archive_sha256']:
+              raise ValueError('archive mismatch')
+          def index(folds):
+              rows = [row for fold in folds for row in fold['records']]
+              result = {row['record']: row for row in rows}
+              if len(result) != len(rows):
+                  raise ValueError('duplicate records')
+              return result
+          a = index(statistical['baseline']['folds'])
+          b = index(order['comparison']['folds'])
+          if a.keys() != b.keys() or len(a) != statistical['records']:
+              raise ValueError('record population mismatch')
+          for name in a:
+              for field in ('damage', 'condition', 'nominal_speed_hz', 'load_cell_mv'):
+                  if a[name][field] != b[name][field]:
+                      raise ValueError('record metadata mismatch')
+          print(json.dumps(order['comparison']['summary'], indent=2))
+          for fold in order['comparison']['folds']:
+              print('Nominal Hz', fold['test_speed_hz'], json.dumps(fold['summary']))
+          for method in ('point', 'shortfall_1pct', 'shortfall_3pct', 'shortfall_5pct'):
+              for group in ('healthy', 'damaged'):
+                  counts = {k: 0 for k in ('both_flag', 'statistical_only', 'order_only', 'neither')}
+                  for name in a:
+                      if (a[name]['damage'] == 'healthy') != (group == 'healthy'):
+                          continue
+                      stat = a[name]['alarm']
+                      spec = b[name]['decisions'][method]['label'] is not None
+                      key = 'both_flag' if stat and spec else 'statistical_only' if stat else 'order_only' if spec else 'neither'
+                      counts[key] += 1
+                  print(method, group, json.dumps(counts))
+          PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: dirg-stationary-development-report
-          path: data/dirg/stationary_report.json
-          if-no-files-found: error
+          path: |
+            data/dirg/stationary_report.json
+            data/dirg/order_report.json
+          if-no-files-found: warn

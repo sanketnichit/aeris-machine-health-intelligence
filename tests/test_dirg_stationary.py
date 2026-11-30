@@ -88,3 +88,22 @@ def test_reject_unverified_archive(tmp_path):
     path.write_bytes(b"not the dataset")
     with pytest.raises(ValueError, match="MD5"):
         d.run(path)
+
+
+def test_inventory_excludes_only_observed_mat_index():
+    raw = io.BytesIO()
+    with ZipFile(raw, "w") as z:
+        z.writestr("source/FileNames.mat", b"index")
+        z.writestr("source/C0A_100_000_1.mat", b"signal")
+    with ZipFile(raw) as z:
+        found, ignored = d.inventory(z)
+    assert set(found) == {"C0A_100_000_1.mat"}
+    assert ignored == ["source/FileNames.mat"]
+
+
+def test_unknown_mat_still_rejected():
+    raw = io.BytesIO()
+    with ZipFile(raw, "w") as z:
+        z.writestr("Unknown.mat", b"unknown")
+    with ZipFile(raw) as z, pytest.raises(ValueError, match="unexpected stationary filename"):
+        d.inventory(z)
