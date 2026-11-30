@@ -12,7 +12,7 @@ import re
 from zipfile import ZipFile
 
 import numpy as np
-from scipy.io import loadmat
+from scipy.io import loadmat, whosmat
 from sklearn.covariance import LedoitWolf
 
 SOURCE = "https://doi.org/10.5281/zenodo.3559553"
@@ -22,7 +22,8 @@ SHAPE = (512000, 6)
 WINDOW = 5120
 MAX_MEMBER = 32 * 1024 * 1024
 PATTERN = re.compile(r"C([0-6])A_(100|200|300|400|500)_(\d{3})_([12])\.mat")
-# Appendix A.1, not the full experiment in Table 4. Voltage is in mV.
+# Full Table 4 operating matrix, checked against pinned archive inventory.
+# Appendix A.1 omits zero-load rows at 200–500 Hz. Voltage is in mV.
 VOLTAGES = ((505, 706, 899), (502, 702, 898), (506, 701, 901),
             (505, 699, 906), (496, 702, 895), (498, 700, 900), (500, 705, 909))
 
@@ -32,8 +33,7 @@ def expected_names():
     for defect, levels in enumerate(VOLTAGES):
         repeat = 2 if defect == 1 else 1
         for speed in (100, 200, 300, 400, 500):
-            loads = {100: (0, *levels), 200: levels, 300: levels,
-                     400: levels[:2], 500: levels[:1]}[speed]
+            loads = (0, *levels[:{100: 3, 200: 3, 300: 3, 400: 2, 500: 1}[speed]])
             for voltage in loads:
                 names.add(f"C{defect}A_{speed}_{voltage:03d}_{repeat}.mat")
     return names
@@ -93,10 +93,10 @@ def load_signal(archive, info, name):
     key = Path(name).stem
     data = loadmat(io.BytesIO(raw), variable_names=[key], verify_compressed_data_integrity=True)
     if key not in data:
-        raise ValueError(f"missing documented matrix: {key}")
+        raise ValueError(f"missing documented matrix: {key}; MAT inventory={whosmat(io.BytesIO(raw))}")
     signal = data[key]
     if signal.shape != SHAPE or signal.dtype.kind not in "fiu" or not np.isfinite(signal).all():
-        raise ValueError(f"invalid acceleration matrix: {name}")
+        raise ValueError(f"invalid acceleration matrix: {name}; shape={signal.shape}, dtype={signal.dtype}")
     return signal
 
 
@@ -181,14 +181,14 @@ def run(path):
         found, ignored = inventory(archive)
         expected = expected_names()
         if set(found) != expected:
-            raise ValueError(f"archive differs from Appendix A.1; missing={sorted(expected-set(found))}; extra={sorted(set(found)-expected)}")
+            raise ValueError(f"archive differs from verified Table 4 inventory; missing={sorted(expected-set(found))}; extra={sorted(set(found)-expected)}")
         records = [(metadata(name), features(load_signal(archive, found[name], name)))
                    for name in sorted(found)]
     return {"scope": "dirg_stationary_exploratory_held_nominal_speed",
             "source": SOURCE, "dataset_license": "CC BY 4.0",
             "archive_md5": md5, "archive_sha256": sha,
             "records": len(records), "windows_per_record": 100,
-            "non_mat_members": ignored, "actual_speed_measured": False,
+            "ignored_members": ignored, "actual_speed_measured": False,
             "specimen_independent": False, "confirmatory_authorized": False,
             "baseline": held_speed_baseline(records)}
 

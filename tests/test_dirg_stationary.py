@@ -8,12 +8,16 @@ from scipy.io import savemat
 from research import dirg_stationary as d
 
 
-def test_appendix_subset_and_labels():
+def test_full_observed_inventory_and_labels():
     names = d.expected_names()
-    assert len(names) == 91
+    assert len(names) == 119
+    assert {s: sum(n.split('_')[1] == str(s) for n in names)
+            for s in (100, 200, 300, 400, 500)} == {100: 28, 200: 28, 300: 28, 400: 21, 500: 14}
+    assert sum('_000_' in n for n in names) == 35
     assert "C1A_100_502_2.mat" in names
     assert "C4A_100_702_1.mat" in names
-    assert "C0A_500_000_1.mat" not in names
+    assert "C0A_500_000_1.mat" in names
+    assert "C0A_500_899_1.mat" not in names
     assert d.metadata("C4A_100_702_1.mat")["damage"] == "roller"
     assert d.metadata("C4A_100_702_1.mat")["indentation_um"] == 450
 

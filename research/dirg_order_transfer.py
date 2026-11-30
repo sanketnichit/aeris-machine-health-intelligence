@@ -149,7 +149,7 @@ def run(path):
     with ZipFile(path) as archive:
         found, _ = source.inventory(archive)
         if set(found) != source.expected_names():
-            raise ValueError("archive differs from Appendix A.1")
+            raise ValueError("archive differs from verified Table 4 inventory")
         records = [(source.metadata(name), spectra(source.load_signal(archive, found[name], name)))
                    for name in sorted(found)]
     return {"scope": "dirg_nominal_speed_direct_spectrum_exploratory",

@@ -36,7 +36,8 @@ jobs:
               for info in archive.infolist():
                   print(repr(info.filename), info.file_size)
           PY
-          python -m research.dirg_stationary data/dirg/VariableSpeedAndLoad.zip > data/dirg/stationary_report.json
+          python -m research.dirg_stationary data/dirg/VariableSpeedAndLoad.zip > data/dirg/stationary_report.tmp
+          mv data/dirg/stationary_report.tmp data/dirg/stationary_report.json
           python - <<'PY'
           import json
           from pathlib import Path
@@ -46,7 +47,8 @@ jobs:
           PY
       - name: Evaluate direct-spectrum comparator
         run: |
-          python -m research.dirg_order_transfer data/dirg/VariableSpeedAndLoad.zip > data/dirg/order_report.json
+          python -m research.dirg_order_transfer data/dirg/VariableSpeedAndLoad.zip > data/dirg/order_report.tmp
+          mv data/dirg/order_report.tmp data/dirg/order_report.json
           python - <<'PY'
           import json
           from pathlib import Path
