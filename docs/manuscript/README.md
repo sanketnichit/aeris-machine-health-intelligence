@@ -21,3 +21,5 @@ The [v0.4 review draft](manuscript_v0.4_review.md) is the current working versio
 The [mathematical audit](mathematical_audit.md), [record-level audit](record_level_audit.md) and [review notes](review_handoff.md) document the checks and corrections. The draft needs author review, a fuller literature comparison, independent expert feedback and a rights review before submission. Any new confirmatory experiment should use a separate protocol and independent evidence rather than tuning on the observed recordings.
 
 Use the [v0.4 checklist](v0.4_review_checklist.md), [reference audit](reference_audit_2026-11-30.md), [reviewer handoff](review_handoff.md) and [laboratory review package](../laboratory_validation_handoff.md). v0.4 is a public repository review draft, not a submitted manuscript or a cleared publication. Rights clarification and independent review remain open.
+
+For a compact review entry point, see the [academic review brief](academic_review_brief.md) and the [DIRG decision matrix](../../research/dirg_closeout/README.md).
