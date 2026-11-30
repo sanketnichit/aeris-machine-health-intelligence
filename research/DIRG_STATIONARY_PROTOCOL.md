@@ -77,3 +77,33 @@ The revised workflow prints the archive inventory and runs both exploratory comp
 [Run 46413815441](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46413815441) downloaded the pinned archive successfully and passed the MD5 check. Its full member listing confirmed 119 unique vibration MAT basenames: all 91 previously expected names and exactly 28 additional zero-load recordings (one for each of seven conditions at each of 200, 300, 400 and 500 Hz). No expected filename was missing. FileNames.mat is auxiliary. The full matrix agrees with Table 4; Appendix A.1 is incomplete as an inventory.
 
 The revised strict population is 17 healthy, 51 inner-race and 51 roller recordings. Per nominal speed: 28 at each of 100, 200 and 300 Hz, 21 at 400 Hz, and 14 at 500 Hz. All 119 names from the run log were independently matched to the generated full matrix before updating code. Retain all zero-load records; do not select them by measured outcomes. No signal scoring had occurred at the time of this correction. No method thresholds, feature settings, calibration-speed selection or uncertainty intervals changed. The new workflow logs MAT variable names and dimensions on schema failures, and uploads only completed numerical reports; original raw signals remain local to the runner.
+
+
+## First completed paired evaluation (30 November 2026)
+
+The [successful workflow 46415745381](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46415745381) executed revision `7c3c71073499a40e84a96a902f4ac4f5af2be5c1`. The publisher MD5 matched and the downloaded archive SHA-256 was `e7b76ad2c65228a6ae70910666bb95521d207c636c4f56edcc6be6b6dbeb4e8b`. Both methods evaluated the same 119 recording identities and metadata; their paired identity and archive-fingerprint checks passed. This summary transcribes the workflow log, not an independent rerun. Full per-record reports are in [the CI artifact](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46415745381/artifacts/15377181960) (archive SHA-256 `aba5cdcb520626e88f2381a526b4dc4e6a5c6ee4d7b42eac81201ee71b5bef55`; subject to artifact retention). No raw data is committed.
+
+The Mahalanobis baseline flagged 71/102 damaged records (69.6%) and 8/17 healthy records (47.1%), missing 31 damaged records. It does not localize faults. The direct-spectrum results are:
+
+| Method | Correct damaged | Wrong damaged | Damaged abstained | Healthy false | Healthy abstained |
+|---|---:|---:|---:|---:|---:|
+| Nominal point | 1 | 9 | 92 | 1 | 16 |
+| 1% shortfall | 0 | 0 | 102 | 0 | 17 |
+| 3% shortfall | 0 | 0 | 102 | 0 | 17 |
+| 5% shortfall | 0 | 0 | 102 | 0 | 17 |
+
+Nominal-point breakdown:
+
+| Nominal Hz | Damaged records | Correct | Wrong | Abstained | Healthy false / healthy |
+|---|---:|---:|---:|---:|---:|
+| 100 | 24 | 0 | 3 | 21 | 1/4 |
+| 200 | 24 | 1 | 0 | 23 | 0/4 |
+| 300 | 24 | 0 | 2 | 22 | 0/4 |
+| 400 | 18 | 0 | 1 | 17 | 0/3 |
+| 500 | 12 | 0 | 3 | 9 | 0/2 |
+
+For binary flag agreement, the point method and baseline both flagged 6 damaged records, the statistical method alone flagged 65, the order method alone flagged 4, and neither flagged 27. Among healthy records these counts were 0, 8, 1 and 8 respectively. With any guard, the order method never flags, leaving the statistical method's counts unchanged. Binary flag agreement does not establish correct localization.
+
+**Negative transfer finding:** Only 1/102 damaged records received a correct nominal suggestion; 9/10 accepted damaged suggestions were wrong. All three guards abstained on every recording, not just erroneous decisions. Zero errors with zero coverage is not an improvement in diagnostic usefulness. The baseline has a high observed healthy false-alarm rate. Neither method establishes an operational diagnostic. Counts describe repeated records on a single laboratory rig, not independent bearings or population accuracy; the assumed shortfalls are not measured speed errors.
+
+All DIRG records are now observed. Preserve this result and its configuration. A subsequent investigation should inspect per-record nominal fractions, competing orders, shaft-frequency harmonics and relative threshold behavior before proposing a revised signal representation. An envelope or condition-aware comparator needs a new explicit development protocol, matched controls and independent validation before any superiority claim. No post-hoc tuning can turn these same records into a new independent test set. This post-release study is not registered v0.2.0 evidence and is not peer-reviewed.
