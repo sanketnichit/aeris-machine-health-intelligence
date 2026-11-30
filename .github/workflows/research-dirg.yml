@@ -1,6 +1,10 @@
 name: DIRG stationary intake
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/research-dirg.yml
   workflow_dispatch:
     inputs:
       experiment:
@@ -110,7 +114,7 @@ jobs:
               print('Development nominal Hz', fold['test_speed_hz'], json.dumps(fold['summary']))
           PY
       - name: Evaluate condition-aware residual comparator
-        if: inputs.experiment == 'condition' || inputs.experiment == 'all'
+        if: github.event_name == 'push' || inputs.experiment == 'condition' || inputs.experiment == 'all'
         run: |
           python -m research.dirg_condition_development data/dirg/VariableSpeedAndLoad.zip > data/dirg/condition_report.tmp
           mv data/dirg/condition_report.tmp data/dirg/condition_report.json
