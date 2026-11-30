@@ -23,3 +23,7 @@ The MIT license applies to AERIS code and original documentation, not third-part
 The existing archive includes derived evidence. Whether particular derived files are subject to the original dataset restrictions must be assessed before further redistribution. No permission is inferred from a public download, and an additional notice cannot replace permission. Until the file-level review is complete, do not treat MFPT- or Paderborn-derived evidence as covered by MIT or as cleared for commercial reuse. The published archive and its historical notices are unchanged.
 
 The [v0.2.0 evidence rights inventory](docs/evidence_rights_inventory.md) lists the 15 affected JSON files and records the scope and limits of the local archive inspection.
+
+## DIRG exploratory benchmark (post-v0.2.0)
+
+Garibaldi, Fasana, Marchesiello and Daga, [Politecnico di Torino rolling bearing test rig, Zenodo v1](https://doi.org/10.5281/zenodo.3559553), CC BY 4.0. Cite Daga et al. (2019), [MSSP 120, 252–273](https://doi.org/10.1016/j.ymssp.2018.10.010). The accepted manuscript has separate terms. Raw archives and source PDFs are not committed. See [DIRG protocol](research/DIRG_STATIONARY_PROTOCOL.md) for provenance and scope. This is a new development study, not part of the published v0.2.0 archive.

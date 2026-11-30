@@ -32,3 +32,6 @@ htmlcov/
 .lock-venv/
 wheelhouse/
 lock-evidence/
+
+# DIRG source archives and local benchmark reports
+data/dirg/
