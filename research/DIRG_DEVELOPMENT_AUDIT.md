@@ -44,3 +44,23 @@ Run `python -m research.dirg_condition_development data/dirg/VariableSpeedAndLoa
 ## Controlled workflow execution
 
 DIRG acquisition now uses the existing manually dispatched workflow, with selectable `condition`, `envelope`, `original` or `all` comparisons. Ordinary source edits do not initiate another 1.52 GiB download. New runs are serialized by a concurrency group; the older already-running envelope workflow predates that setting and must complete before dispatching the next acquisition. The condition job checks that the original baseline aggregate reproduces the recorded 71 damaged flags and eight healthy false flags before presenting its residual comparison. Aggregate equality is not proof of identical per-record results; all rows are retained for inspection. Only completed numerical reports are uploaded. The condition experiment has not been executed at this revision.
+
+
+## Completed matched fundamental comparison (30 November 2026)
+
+[Workflow 46419103472](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46419103472) succeeded at revision `5e5f2fa6ca7902f5e49a3afaee33e87ca71f1ca5`. The original comparisons were re-executed, followed by both matched fundamental methods. The [retained numerical artifact](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46419103472/artifacts/15379240757) has published ZIP digest `sha256:db7bc9e9a48d00242cfc17847a0dce61fc4df30e8c55d21fb507ce162840b4a3`. Counts below are transcribed from successful job logs; this is not an independent raw-data rerun.
+
+| Method | Correct damaged | Wrong damaged | Damaged abstained | Healthy false | Healthy abstained |
+|---|---:|---:|---:|---:|---:|
+| Direct fundamental | 7 | 15 | 80 | 2 | 15 |
+| Envelope fundamental | 0 | 2 | 100 | 0 | 17 |
+
+| Nominal Hz | Direct correct / wrong / abstained | Envelope correct / wrong / abstained | Direct / envelope healthy false |
+|---|---|---|---|
+| 100 | 1 / 0 / 23 | 0 / 0 / 24 | 0 / 0 |
+| 200 | 4 / 5 / 15 | 0 / 0 / 24 | 2 / 0 |
+| 300 | 1 / 4 / 19 | 0 / 0 / 24 | 0 / 0 |
+| 400 | 1 / 2 / 15 | 0 / 1 / 17 | 0 / 0 |
+| 500 | 0 / 4 / 8 | 0 / 1 / 11 | 0 / 0 |
+
+The direct fundamental method correctly labels 7/102 damaged recordings, with 15 incorrect among 22 accepted damaged suggestions. Envelope processing labels two damaged recordings incorrectly and none correctly. Its lower false-suggestion counts come with much lower coverage; no diagnostic benefit is demonstrated. The result does not establish that envelope analysis generally fails or isolate the cause (nominal speed, carrier choice, load, slip, geometry and signal propagation remain unresolved). It does not justify tuning on these same 119 records for independent performance claims. Close this spectral development branch of investigation for now; reconsider only with a justified new physical protocol or measured speed evidence. The original negative result remains unchanged. Condition-aware novelty detection is a separate outstanding comparison.
