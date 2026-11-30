@@ -1,12 +1,12 @@
 name: DIRG stationary intake
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
     paths:
       - research/dirg_stationary.py
       - .github/workflows/research-dirg.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,7 +21,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pinned dependencies
-        run: python -m pip install --only-binary=:all: --require-hashes -r requirements-linux-x86_64-py312.lock
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r requirements-linux-x86_64-py312.lock
       - name: Download pinned stationary data
         run: |
           mkdir -p data/dirg
@@ -29,7 +30,13 @@ jobs:
       - name: Inspect archive and evaluate baseline
         run: |
           python -m research.dirg_stationary data/dirg/VariableSpeedAndLoad.zip > data/dirg/stationary_report.json
-          python -c "import json; r=json.load(open('data/dirg/stationary_report.json')); print(json.dumps({**{k:v for k,v in r.items() if k!='baseline'}, 'baseline':{k:v for k,v in r['baseline'].items() if k!='folds'}},indent=2))"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('data/dirg/stationary_report.json').read_text())
+          del report['baseline']['folds']
+          print(json.dumps(report, indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: dirg-stationary-development-report
