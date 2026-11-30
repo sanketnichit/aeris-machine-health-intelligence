@@ -71,3 +71,24 @@ The direct fundamental method correctly labels 7/102 damaged recordings, with 15
 Both retained ZIP artifacts (15377181960 and 15379240757) were downloaded and hashed locally; their digests matched the GitHub artifact metadata recorded above. Both contain the same 119 unique baseline recording identities. All 119 baseline binary alarm decisions agree; the maximum relative absolute difference in squared-distance scores is 5.82e-14 (maximum absolute difference 8.08e-10). The five calibration thresholds also differ only at floating-point scale. The original order_report.json is byte-identical across the runs (SHA-256 `70455bdaa034cc8761e36dc97e31732dd9c3f99fdceeeafec1caccbc7b346717`). This is repeat-execution consistency on the same data, not independent validation. The envelope report (SHA-256 `c49f4084a994f0de25bd02d0f8eaaa4bda066ba1ed315bc6eb85bbeb51aa95dd`) covers the same record identities. Both accepted envelope suggestions were wrong outer-race suggestions on inner-race damaged recordings, C3A_400_000_1.mat and C2A_500_000_1.mat. Of the damaged recordings, both fundamental methods flagged two, the direct method alone flagged 20, and neither flagged 80. Neither accepted envelope suggestion was outside the direct method's flagged set.
 
 The completed envelope run frees the acquisition runner. To execute the outstanding condition experiment despite the unavailable manual dispatch operation in the current connector, permit a push trigger **only on the existing DIRG workflow configuration file**; this trigger selects condition only. Ordinary source edits still do not trigger large downloads. Manual selection of all four modes and serialization remain available. This change initiates the condition comparison without an additional workflow or changes to model parameters. A real-data condition result is not yet claimed.
+
+## Completed condition-residual comparison and DIRG closeout (30 November 2026)
+
+[Workflow 46421583134](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46421583134), revision `9f62cd3cf6536af47c19b0438bc9b9ad62e9da54`, succeeded. The [condition artifact](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46421583134/artifacts/15378708624) ZIP SHA-256 was independently checked against the published digest `d1ccf972bf1fe258cbd9b3fdf8bb2c6162a3ea5a00788284e22d0437514a9c36`; the contained condition_report.json SHA-256 is `4c3ef83b637b314808e6f0439f4d0e6e48451c30010ae9607c51d3c7709aff0a`. Local JSON reaggregation confirmed the complete 119-record population, matching source archive hash and record metadata, and all 119 original baseline alarm decisions (maximum absolute score difference 9.97e-10). This is same-data repeat execution, not a new independent cohort.
+
+| Method | Damaged detected | Damaged missed | Healthy false | Healthy clear |
+|---|---:|---:|---:|---:|
+| Original baseline | 71 | 31 | 8 | 9 |
+| Condition residual | 69 | 33 | 8 | 9 |
+
+| Nominal Hz | Baseline damage flags | Residual damage flags | Baseline / residual healthy false |
+|---|---:|---:|---|
+| 100 | 8/24 | 7/24 | 0/4 / 0/4 |
+| 200 | 10/24 | 10/24 | 2/4 / 2/4 |
+| 300 | 23/24 | 22/24 | 1/4 / 1/4 |
+| 400 | 18/18 | 18/18 | 3/3 / 3/3 |
+| 500 | 12/12 | 12/12 | 2/2 / 2/2 |
+
+Paired damaged transitions: 69 both flag, two baseline only, zero residual only, 31 neither. Healthy transitions: eight both flag, zero baseline only, zero residual only, nine neither. The two lost detections were C4A_100_895_1.mat (roller) and C2A_300_901_1.mat (inner). The marginal range flags identify 70 records outside the training speed range and 12 outside the training load range, not a joint support test.
+
+The condition-aware method reduces observed damage detection from 69.6% to 67.6% while leaving the healthy false-alarm fraction at 47.1%. Every healthy record at 400 and 500 Hz still alarms. No benefit is demonstrated for this fixed trend and calibration design. Neither the original nor the residual baseline establishes an acceptable operational alarm policy. The planned DIRG development scope is closed with negative findings. Retain the original methods and all follow-up outcomes; no further threshold or alpha selection on this observed cohort is justified as an independent evaluation. New physical work needs an explicitly justified question and calibrated instrumentation.

@@ -47,3 +47,17 @@ def test_suggestion_counts_keep_false_healthy_separate():
                                                       ("roller", None)])}
     assert audit.decision_counts(rows, "point") == dict(correct=1, wrong=1, damaged_abstained=1,
                                                         healthy_false=1, healthy_abstained=1)
+
+
+def test_condition_pairing_preserves_baseline_and_records_losses():
+    original = {"a": {"alarm": True, "damage": "inner"},
+                "b": {"alarm": True, "damage": "healthy"}}
+    rows = {"a": {"baseline_alarm": True, "residual_alarm": False, "damage": "inner"},
+            "b": {"baseline_alarm": True, "residual_alarm": True, "damage": "healthy"}}
+    result = audit.condition_counts(rows, original)
+    assert result["paired"]["damaged"]["baseline_only"] == 1
+    assert result["paired"]["healthy"]["both"] == 1
+    assert result["changed_records"] == ["a"]
+    rows["a"]["baseline_alarm"] = False
+    with pytest.raises(ValueError, match="did not reproduce"):
+        audit.condition_counts(rows, original)
