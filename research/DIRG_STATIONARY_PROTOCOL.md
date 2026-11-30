@@ -46,3 +46,20 @@ AERIS's existing MFPT recipe uses 12 kHz sampling, a 2–5 kHz envelope carrier 
 Passing the Nyquist check alone is insufficient: the 3 kHz-wide carrier band cannot reliably transmit arbitrary high-rate amplitude modulation and both sidebands. Therefore do not blindly resample DIRG into the frozen MFPT envelope recipe or silently omit high harmonics. A redesigned higher-rate or reduced-harmonic method would be a distinct development comparator with separately justified thresholds. Keep the stationary statistical baseline unchanged and assess signal bandwidth and operating-point support before designing that comparator. A1 radial channels are the physically motivated starting point; any choice between channels must be predeclared or developed on separate data.
 
 No measured shaft-speed interval is supplied. The paper reports nominal inverter speed exceeds actual speed under load but provides no calibrated record-specific error bound. An assumed fractional shortfall grid may support a sensitivity analysis, not a true-speed coverage estimate. No second speed reading or reference is constructed from acceleration peaks and called independent. This benchmark can evaluate nominal-speed transfer and conditional fault-order stability, not validate the common-mode model.
+
+
+## Second comparator: direct-spectrum order transfer (pre-result development)
+
+The new `research.dirg_order_transfer` module (command below) is a distinct direct-spectrum experiment, not an envelope-method replication. Resample from 51.2 to 25.6 kHz with polyphase antialiasing, then analyze the first four nonoverlapping 8192-sample windows of both A1 radial channels. Normalize each channel window, use the existing Hann mean-square spectrum, zero bins outside the stated 1–12 kHz sensor range and normalize each retained spectrum to unit power. Average the two normalized radial spectra with equal weight. This avoids choosing the best channel after inspecting the outcomes, but also discards absolute amplitude information.
+
+All five nominal speeds fit the sensor band for the first three harmonics of the three declared orders. Use a two-bin tolerance (6.25 Hz), median window fractions and fixed relative margin 0.8, borrowed as a development rule from the previous work, not established for DIRG. Internal ball key maps to roller externally. For each held speed, set the score floor to the maximum healthy-record top fraction at the lowest other nominal speed, matching the statistical baseline's calibration-speed convention. No fitted classifier or evaluation-speed labels enter the rule. Do not tune it after looking at these outcomes and call the tuned results independent.
+
+Compare the nominal point decision with the existing closed-cell sufficient verifier over [0.99,1], [0.97,1] and [0.95,1] times nominal shaft speed. Every interval includes the nominal point. If it abstains, withhold all interval suggestions. The shortfalls are hypothetical one-sided sensitivity scenarios, not empirically measured errors, and cannot show that a suggestion is supported by the true speed. The guard addresses the same scalar frequency shift for all orders; slip, geometry uncertainty and different component speeds are not covered. The reported labels are conditional suggestions, not proof of fault location.
+
+Run locally after the first archive intake succeeds:
+
+```bash
+python -m research.dirg_order_transfer data/dirg/VariableSpeedAndLoad.zip > data/dirg/order_report.json
+```
+
+Report correct and wrong damaged suggestions, healthy false suggestions, abstentions, and per-speed counts. Compare detection coverage with the statistical baseline on the same record IDs, distinguishing anomaly detection from localization. No claims of specimen-independent performance or independent speed validation. Synthetic regression tests exercise the 500 Hz nominal operating point before source-data results are available. The existing download workflow is left untouched to avoid starting a second 1.6 GB acquisition while it is running.
