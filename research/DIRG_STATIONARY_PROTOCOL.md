@@ -25,3 +25,24 @@ python -m research.dirg_stationary data/dirg/VariableSpeedAndLoad.zip > data/dir
 ```
 
 The first CI research run is scoped to the pinned stationary archive; its report is not registered release evidence. If the source schema differs, inspect and record the discrepancy before changing the intake. Subsequent work: evaluate nominal-speed spectral transfer only after B1 geometry and channel order review, compare on identical records with uncertainty assumptions explicitly declared. No two-sensor validation on DIRG.
+
+
+## Geometry and transfer feasibility (source review, before raw results)
+
+Daga et al., Table 1, describes B1 and B3 with pitch diameter D=40.5 mm, roller diameter d=9 mm, contact angle zero and Z=10 rolling elements. B2 has different geometry. Table 2 and Fig. 1 place the first three channels at A1 (B1 support) and the last three at A2 (B2 support), in axial x, radial y and radial z order. Both accelerometers have a stated 1–12 kHz frequency range. These are manufacturer/source descriptions, not independent calibration.
+
+Under ideal rolling kinematics at shaft frequency f, with r=d/D=2/9, the characteristic frequencies divided by f are BPFI=Z(1+r)/2=55/9, BPFO=Z(1-r)/2=35/9, BSF=(1-r²)/(2r)=77/36 and 2BSF=77/18. The last is a candidate roller-defect order (two raceway contacts), not a guaranteed peak or a literal ball defect. B3 has the same geometry as B1, so frequency alone does not establish physical source location. B2 and spindle signals, resonance, slip and load can complicate interpretation.
+
+AERIS's existing MFPT recipe uses 12 kHz sampling, a 2–5 kHz envelope carrier band, four 8192-sample windows and harmonics 1–3. Its largest B1 order is 55/9, so the largest nominal harmonic is 55f/3.
+
+| Nominal shaft Hz | Largest third harmonic (Hz, rounded) | Fits 6 kHz Nyquist including original 2.93 Hz tolerance? |
+|---:|---:|---|
+| 100 | 1833.3 | Yes |
+| 200 | 3666.7 | Yes |
+| 300 | 5500.0 | Yes |
+| 400 | 7333.3 | No |
+| 500 | 9166.7 | No |
+
+Passing the Nyquist check alone is insufficient: the 3 kHz-wide carrier band cannot reliably transmit arbitrary high-rate amplitude modulation and both sidebands. Therefore do not blindly resample DIRG into the frozen MFPT envelope recipe or silently omit high harmonics. A redesigned higher-rate or reduced-harmonic method would be a distinct development comparator with separately justified thresholds. Keep the stationary statistical baseline unchanged and assess signal bandwidth and operating-point support before designing that comparator. A1 radial channels are the physically motivated starting point; any choice between channels must be predeclared or developed on separate data.
+
+No measured shaft-speed interval is supplied. The paper reports nominal inverter speed exceeds actual speed under load but provides no calibrated record-specific error bound. An assumed fractional shortfall grid may support a sensitivity analysis, not a true-speed coverage estimate. No second speed reading or reference is constructed from acceleration peaks and called independent. This benchmark can evaluate nominal-speed transfer and conditional fault-order stability, not validate the common-mode model.

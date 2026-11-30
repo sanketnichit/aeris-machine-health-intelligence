@@ -76,3 +76,8 @@ The research dashboard and generated technical report expose the registered stud
 [Specimen document findings](PADERBORN_DOCUMENTS_FINDINGS.md): all 34 PDFs inspected; initial geometry extraction incomplete and no timebase calibration.
 
 [Terminal conditional Paderborn findings](PADERBORN_CONDITIONAL_FINDINGS.md): low coverage and healthy false suggestions under both timing hypotheses; negative result registered.
+
+
+## DIRG stationary benchmark (post-release development)
+
+[Protocol and geometry/transfer feasibility review](DIRG_STATIONARY_PROTOCOL.md). A pinned Politecnico di Torino stationary archive is being evaluated with a held-nominal-speed healthy-reference statistical baseline. This work is distinct from registered v0.2.0 evidence. The original MFPT recipe cannot cover all DIRG nominal third harmonics at its 12 kHz sample rate, and the dataset has no independent measured shaft speed. No physical diagnostic result is claimed until archive intake and execution succeed.
