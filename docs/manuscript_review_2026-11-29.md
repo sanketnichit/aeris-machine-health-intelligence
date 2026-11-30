@@ -31,3 +31,8 @@ Paderborn: 68 paired decisions agree, including nine suggestions and 59 abstenti
 ## Scope limits
 
 No raw waveform data or complete record-level artifact was retrieved for this review. The paired identity transition counts, waveform differences, mathematical checker execution and spectral-guard numerical correctness were not independently verified here. No research evidence, manuscript, frozen protocol or historical release has been modified. The review does not establish novelty, operational safety, publication readiness or legal permission.
+
+
+## Follow-up editorial instructions (30 November 2026)
+
+The original review remains a historical snapshot. The [consolidation](research_consolidation_2026-11-30.md) records newly available post-release studies and scope decisions. Before drafting a submission version, add the matched marginal-total control and its negative result, explicitly state A,B,C>=0, and distinguish model incompatibility from actual sensor malfunction. The manuscript should not imply that a guard's conflict is an avoided wrong fault label. DIRG is a separate negative transfer study with unmeasured speed, not a test of the two-indication shared-error model. Use the direct/envelope outcomes only with their record denominators, abstentions and post-result development status. Keep the original v0.3 unchanged until author review and rights clarification; no paper has been submitted.

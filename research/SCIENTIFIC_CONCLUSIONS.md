@@ -39,3 +39,14 @@ The [development findings](CMAPSS_REGIME_DEVELOPMENT_FINDINGS.md) show settings 
 ## Terminal Paderborn conditional transfer
 
 The [conditional study](PADERBORN_CONDITIONAL_FINDINGS.md) does not establish reliable cross-platform diagnostic performance. Both timing hypotheses accepted six of 44 damaged recordings correctly and produced three false suggestions on 24 healthy recordings. All 68 decisions agreed, but physical geometry and clock calibration are not verified. No retuning was performed. The bounded research scope is closed with this negative outcome.
+
+
+## Post-release bounded-error and DIRG synthesis (30 November 2026)
+
+The [matched synthetic comparison](../docs/matched_reference_comparison.md) separates reference-set properties from diagnostic outcomes. The shared model can tighten a compatible reference set and reject incompatible indication combinations, but the observed synthetic experiment provides no diagnostic advantage over marginal-total bounds. The [prospective protocol](../docs/confirmatory_bearing_study_protocol.md) is a draft requiring independent calibration, specimen-disjoint evaluation and review.
+
+The [DIRG initial evaluation](DIRG_STATIONARY_PROTOCOL.md) processed all 119 recordings (17 healthy, 102 damaged) under nominal-speed holdout. The healthy-reference statistical baseline flagged 71 damaged and eight healthy recordings. The nominal spectral rule gave one correct and nine wrong damaged suggestions; every uncertainty guard withheld every suggestion. The [matched fundamental follow-up](DIRG_DEVELOPMENT_AUDIT.md) produced seven correct and 15 wrong damaged suggestions with direct spectra, versus zero correct and two wrong with envelope spectra. Neither demonstrates useful localization. Two completed runs produced identical original order reports and matching statistical alarm decisions on all 119 records. This is repeatability, not independent validation.
+
+DIRG has no independent measured shaft speed; its repeated records on one rig are not independent bearings. The 1–5% shortfall scenarios are hypothetical. Do not combine DIRG counts with MFPT or Paderborn counts as a pooled performance estimate. The condition-aware residual comparison is outstanding at this revision. No further spectral development on this cohort is planned without a new physical justification.
+
+The [research consolidation and external validation gates](../docs/research_consolidation_2026-11-30.md) distinguish mathematical properties, retrospective stress results, physical benchmark transfer and genuinely prospective evidence. They are a decision aid, not a new release or claim of industrial readiness.

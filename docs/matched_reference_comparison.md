@@ -39,3 +39,29 @@ Any addition to the proposed prospective primary comparison requires author/labo
 ## Result reporting
 
 The CI report preserves the complete synthetic case table and prints aggregate method outcomes and paired marginal-to-shared state transitions by indication scenario. The differential scenario deliberately violates the shared model at the injected reference; rejecting such a case is not proof that the marginal model excluded the true speed or produced a wrong fault label. The transition report separates these questions and counts any marginal acceptances with the reference still contained. Aligned and equal-bias scenarios have identical marginal and shared feasible sets by construction. These finite synthetic results cannot establish a benefit for real sensors or an independent bearing population. The CI artifact is a development report, not a registered evidence artifact or a release.
+
+
+## Verified synthetic result, 29 November 2026
+
+[CI run 46280375731](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46280375731), revision `2baa9eca54fb857da80a13e7088b819c8e603c72`, completed with 535 tests passing. The following counts are transcribed from the successful job log. The [full report artifact](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46280375731/artifacts/15317393885) has published ZIP SHA-256 `8cdd7308b5468318077b99afd6aef102954e16cac214806c1b45b7d742768c9f`; artifact retention applies.
+
+| Method | Correct damaged | Unsupported accepted | Healthy false | Abstain | Conflict |
+|---|---:|---:|---:|---:|---:|
+| Primary-total | 20 | 0 | 0 | 34 | 0 |
+| Marginal-total | 20 | 0 | 0 | 34 | 0 |
+| Shared | 12 | 0 | 0 | 24 | 18 |
+| Zero-common | 24 | 12 | 0 | 12 | 18 |
+
+All accepted suggestions matched the synthetic damage labels; unsupported acceptance refers to injected reference exclusion, not wrong labels. Each method evaluates 54 cases (36 damaged, 18 healthy) from 18 reused synthetic waveforms. There were no invalids.
+
+| Scenario | Marginal accepted → shared accepted | Marginal accepted → shared conflict | Marginal abstain → shared abstain | Marginal abstain → shared conflict |
+|---|---:|---:|---:|---:|
+| Aligned | 8 | 0 | 10 | 0 |
+| Equal shared bias | 4 | 0 | 14 | 0 |
+| Differential, shared model violated | 0 | 8 | 0 | 10 |
+
+The injected reference remained in the marginal interval in all eight accepted-to-conflict cases. The shared guard rejected eight correct marginal suggestions under model violation; it did not reduce unsupported acceptance relative to the matched marginal control, which already had zero. Thus a benefit over the zero-common sensitivity control does not establish superiority over a fairer control. Both-accepted label disagreements were zero, not proof of real-world stability.
+
+## Compatible unequal indications: exact worked example
+
+A complementary algebraic case illustrates why model violation is not the only route to tightening. Let R=100, P=99.5, S=100.5, A=B=0.005, C=0.03. The generating errors c=0, e1=-0.005, e2=0.005 satisfy all bounds. The marginal set is [20100/207,19900/193], approximately [97.10145,103.10881]. The differential constraint requires R>=100, so the shared set is [100,19900/193]. Both contain the injected reference and the shared set is strictly narrower. This is an exact scalar example, not an additional waveform experiment or evidence that a tighter set improves fault decisions. A future calibrated study needs compatible unequal indications and explicit model-violation cases.

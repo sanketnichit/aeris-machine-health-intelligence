@@ -85,3 +85,8 @@ The research dashboard and generated technical report expose the registered stud
 [Post-result failure analysis and development comparisons](DIRG_DEVELOPMENT_AUDIT.md). The direct-versus-envelope fundamental and condition-aware residual novelty comparators are exploratory follow-ups on the same observed cohort. Neither is independently validated. The existing DIRG workflow supports manually selected comparisons to avoid repeated downloads on code edits.
 
 The matched fundamental comparison completed: direct spectra yielded 7 correct and 15 wrong damaged suggestions; envelope spectra yielded zero correct and two wrong, withholding the remaining 100 damaged records. No envelope diagnostic benefit demonstrated. The condition-aware statistical comparison remains outstanding.
+
+
+## Research consolidation (30 November 2026)
+
+See the [cross-study claim and validation gates](../docs/research_consolidation_2026-11-30.md) and [completed matched synthetic comparison](../docs/matched_reference_comparison.md). The manuscript's most defensible focus is the distinction between reference compatibility, stability and correctness, including negative transfer. The condition-aware DIRG comparison is the final currently planned retrospective development run; it is not an independent test of the revised method.
