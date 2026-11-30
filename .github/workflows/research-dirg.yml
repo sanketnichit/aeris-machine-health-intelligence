@@ -6,6 +6,7 @@ on:
     paths:
       - research/dirg_stationary.py
       - research/dirg_order_transfer.py
+      - research/dirg_envelope_development.py
       - .github/workflows/research-dirg.yml
   workflow_dispatch:
 
@@ -85,6 +86,18 @@ jobs:
                       counts[key] += 1
                   print(method, group, json.dumps(counts))
           PY
+      - name: Evaluate matched fundamental development comparators
+        run: |
+          python -m research.dirg_envelope_development data/dirg/VariableSpeedAndLoad.zip > data/dirg/envelope_report.tmp
+          mv data/dirg/envelope_report.tmp data/dirg/envelope_report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('data/dirg/envelope_report.json').read_text())
+          print(json.dumps(report['comparison']['summary'], indent=2))
+          for fold in report['comparison']['folds']:
+              print('Development nominal Hz', fold['test_speed_hz'], json.dumps(fold['summary']))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -92,4 +105,5 @@ jobs:
           path: |
             data/dirg/stationary_report.json
             data/dirg/order_report.json
+            data/dirg/envelope_report.json
           if-no-files-found: warn
