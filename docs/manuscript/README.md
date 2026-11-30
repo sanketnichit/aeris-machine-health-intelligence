@@ -16,6 +16,8 @@ Paderborn is a distinct conditional transfer case: 17 specimens, 68 recordings, 
 
 ## Current draft
 
-[When sensor agreement is not enough: a bounded-error case study of selective bearing fault diagnosis (v0.3)](manuscript_v0.3.md) distinguishes reference feasibility, decision agreement and diagnostic correctness. It includes a scalar shared-error derivation and a negative transfer case. It does not propose a general metrology theorem or a validated universal classifier.
+The [v0.4 review draft](manuscript_v0.4_review.md) is the current working version, adding the matched-control comparison and completed DIRG development results. The preserved [v0.3 draft](manuscript_v0.3.md) distinguishes reference feasibility, decision agreement and diagnostic correctness. It includes a scalar shared-error derivation and a negative transfer case. It does not propose a general metrology theorem or a validated universal classifier.
 
 The [mathematical audit](mathematical_audit.md), [record-level audit](record_level_audit.md) and [review notes](review_handoff.md) document the checks and corrections. The draft needs author review, a fuller literature comparison, independent expert feedback and a rights review before submission. Any new confirmatory experiment should use a separate protocol and independent evidence rather than tuning on the observed recordings.
+
+Use the [v0.4 checklist](v0.4_review_checklist.md), [reference audit](reference_audit_2026-11-30.md), [reviewer handoff](review_handoff.md) and [laboratory review package](../laboratory_validation_handoff.md). v0.4 is a public repository review draft, not a submitted manuscript or a cleared publication. Rights clarification and independent review remain open.

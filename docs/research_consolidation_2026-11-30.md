@@ -49,3 +49,5 @@ The hypothetical power run gives 119/200 joint passes at 60 specimens and 166/20
 ## 5. Next decisions
 
 The condition-residual run and paired outcomes are preserved in the [DIRG audit](../research/DIRG_DEVELOPMENT_AUDIT.md). Finalize a compact retrospective manuscript revision only after reviewing the matched control result and evidence rights. Seek review of the laboratory measurement plan rather than another benchmark or dataset scrape. If instrumentation access is not available, the legitimate endpoint is a bounded retrospective methods case study with openly stated negative results, not a claimed confirmatory diagnostic method.
+
+The [v0.4 reference audit](manuscript/reference_audit_2026-11-30.md) and [laboratory validation handoff](laboratory_validation_handoff.md) now provide the next review deliverables. They do not close the independent scientific review, source-rights or calibration gates.
