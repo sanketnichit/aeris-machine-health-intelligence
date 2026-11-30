@@ -90,3 +90,5 @@ The matched fundamental comparison completed: direct spectra yielded 7 correct a
 ## Research consolidation (30 November 2026)
 
 See the [cross-study claim and validation gates](../docs/research_consolidation_2026-11-30.md) and [completed matched synthetic comparison](../docs/matched_reference_comparison.md). The manuscript's most defensible focus is the distinction between reference compatibility, stability and correctness, including negative transfer. The condition-aware DIRG comparison is the final currently planned retrospective development run; it is not an independent test of the revised method.
+
+[Internal manuscript v0.4 review draft](../docs/manuscript/manuscript_v0.4_review.md) and [author review checklist](../docs/manuscript/v0.4_review_checklist.md). The original v0.3 is preserved; the new draft is not cleared for submission. The offline `research.dirg_artifact_audit` module reaggregates the two pinned DIRG result ZIPs without acquiring raw data.
