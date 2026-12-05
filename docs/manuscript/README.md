@@ -23,3 +23,5 @@ The [mathematical audit](mathematical_audit.md), [record-level audit](record_lev
 Use the [v0.4 checklist](v0.4_review_checklist.md), [reference audit](reference_audit_2026-11-30.md), [reviewer handoff](review_handoff.md) and [laboratory review package](../laboratory_validation_handoff.md). v0.4 is a public repository review draft, not a submitted manuscript or a cleared publication. Rights clarification and independent review remain open.
 
 For a compact review entry point, see the [academic review brief](academic_review_brief.md) and the [DIRG decision matrix](../../research/dirg_closeout/README.md).
+
+The manuscript review package is part of the [closed retrospective snapshot](../project_closeout.md). Independent scientific review, full source-text review, rights clarification and author approval remain outstanding. Do not use the existence of this draft as evidence of publication acceptance.

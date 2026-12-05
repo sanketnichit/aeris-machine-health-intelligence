@@ -24,3 +24,7 @@ Start the isolated local Compose stack using the quickstart. Populate the determ
 ## Completion boundary
 
 A completed research release means that the documented scope is packaged and passes the fixed-revision acceptance checklist, including clean extraction, browser rendering, concurrent workloads and recovery. It does not mean that open scientific questions or industrial deployment are solved. See the scientific conclusions and release acceptance documents.
+
+## Current review entry point
+
+For the final retrospective research synthesis, use the [academic review brief](manuscript/academic_review_brief.md), [manuscript v0.4](manuscript/manuscript_v0.4_review.md) and [closeout](project_closeout.md). Include the matched-control and DIRG negative findings in a demonstration of why abstention, agreement and accuracy differ. No new browser, container or hardware validation is asserted by this documentation update.

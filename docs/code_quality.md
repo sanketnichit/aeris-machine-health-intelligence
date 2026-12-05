@@ -20,3 +20,7 @@ The initial formatting report is informational. Format files in small reviewed c
 The API and telemetry-store formatting patch was generated and checked for AST equivalence in [run 46266385286](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46266385286). That run passed 448 tests; API coverage reached 79%, telemetry-store coverage was 85%, and overall coverage was 65%. The reviewed patch is applied to the two modules and their formatting is now enforced by CI. Historical experiment scripts are unchanged.
 
 The telemetry validation, incidents, monitoring worker and monitoring rules formatting patch passed AST equivalence in [run 46271226910](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46271226910). It has been applied and is enforced alongside the API and storage formatting. CI also checks relative inline links in the top-level guides, research index and top-level docs; it does not check remote URLs or heading anchors.
+
+## Final retrospective snapshot (30 November 2026)
+
+[Code-quality run 46424572412](https://github.com/sanketnichit/aeris-machine-health-intelligence/actions/runs/46424572412) on `7e0f20b95b49906bfd8ae394cbc1cc0f9e28d393` passed 573 tests with three warnings, checked relative inline links in 46 maintained Markdown files, and reported combined statement/branch coverage of 68% across src and research. This is not exhaustive link, security or test coverage. See [project closeout](project_closeout.md) for the independent scopes of the checks.

@@ -27,3 +27,5 @@ The [v0.2.0 evidence rights inventory](docs/evidence_rights_inventory.md) lists 
 ## DIRG exploratory benchmark (post-v0.2.0)
 
 Garibaldi, Fasana, Marchesiello and Daga, [Politecnico di Torino rolling bearing test rig, Zenodo v1](https://doi.org/10.5281/zenodo.3559553), CC BY 4.0. Cite Daga et al. (2019), [MSSP 120, 252–273](https://doi.org/10.1016/j.ymssp.2018.10.010). The accepted manuscript has separate terms. Raw archives and source PDFs are not committed. See [DIRG protocol](research/DIRG_STATIONARY_PROTOCOL.md) for provenance and scope. This is a new development study, not part of the published v0.2.0 archive.
+
+The [DIRG retained decision table](research/dirg_closeout/README.md) is a post-release derived output provided with CC BY 4.0 source attribution. It does not alter terms on MFPT, Paderborn or other materials. The [closeout](docs/project_closeout.md) is not a further dataset or software redistribution grant.

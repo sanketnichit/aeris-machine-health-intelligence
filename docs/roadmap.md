@@ -1,5 +1,7 @@
 # AERIS research prototype roadmap
 
+**Current status (5 December 2026):** the planned retrospective development scope is closed. See [project closeout](project_closeout.md). Earlier milestones below are historical. Further scientific work requires independently justified evidence and a separate approved scope.
+
 **Research release v0.2.0: completed (10/10 defined gates).** [GitHub](https://github.com/sanketnichit/aeris-machine-health-intelligence/releases/tag/v0.2.0) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24533914) · [Closure checklist](next_research_release_closure.md). The v0.1.0 milestone and intermediate candidate history below are retained as historical context. No additional research is required for v0.2.0.
 
 **Research release v0.1.0: completed (100% of the defined release acceptance scope).**

@@ -32,4 +32,6 @@ Use the version-specific DOI for reproducible research and the concept DOI for c
 
 ## Academic scope
 
-The DOI identifies a software release, not a peer-reviewed article. Development and documentation involved substantial AI assistance. The [scientific conclusions](../research/SCIENTIFIC_CONCLUSIONS.md) include negative and inconclusive results. The [working manuscript](manuscript/manuscript_v0.3.md) has not been submitted. The software has not undergone prospective field validation, physical diagnostic calibration or production certification. Publication does not establish third-party redistribution permissions.
+The DOI identifies a software release, not a peer-reviewed article. Development and documentation involved substantial AI assistance. The [scientific conclusions](../research/SCIENTIFIC_CONCLUSIONS.md) include negative and inconclusive results. The [current review draft](manuscript/manuscript_v0.4_review.md) has not been submitted. The software has not undergone prospective field validation, physical diagnostic calibration or production certification. Publication does not establish third-party redistribution permissions.
+
+The [project closeout](project_closeout.md) defines the later main-branch reference snapshot. It does not change either versioned DOI, software citation, or release archive. Post-release results must be identified by their own source revision and evidence links.

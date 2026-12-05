@@ -92,3 +92,7 @@ The matched fundamental comparison completed: direct spectra yielded 7 correct a
 See the [cross-study claim and validation gates](../docs/research_consolidation_2026-11-30.md) and [completed matched synthetic comparison](../docs/matched_reference_comparison.md). The manuscript's most defensible focus is the distinction between reference compatibility, stability and correctness, including negative transfer. The final condition-aware DIRG comparison is completed; it is not an independent test of the revised method.
 
 [Internal manuscript v0.4 review draft](../docs/manuscript/manuscript_v0.4_review.md) and [author review checklist](../docs/manuscript/v0.4_review_checklist.md). The original v0.3 is preserved; the new draft is not cleared for submission. The offline `research.dirg_artifact_audit` module reaggregates the pinned DIRG result ZIPs without acquiring raw data.
+
+## Closed scope and reference snapshot
+
+The planned retrospective work is complete, including negative DIRG and matched-control results. See [project closeout](../docs/project_closeout.md) for audited revision, verification scope and maintenance boundary. No new research release is implied.

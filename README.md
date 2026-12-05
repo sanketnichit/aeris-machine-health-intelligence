@@ -12,6 +12,10 @@ The project compares methods across simulated and laboratory datasets, including
 
 AI tools were used in development, testing and documentation. See the [publication record](docs/publication.md) for development provenance and research scope.
 
+## Project status
+
+The current retrospective research program is closed. The [final review and maintenance boundary](docs/project_closeout.md) identifies the audited source revision, verification results, preserved evidence and outstanding external validation requirements. For academic review, start with the [research brief](docs/manuscript/academic_review_brief.md). The published software version remains v0.2.0; subsequent main-branch work is not a new Zenodo release.
+
 ## Research
 
 | Dataset or study | Main finding |
@@ -23,15 +27,16 @@ AI tools were used in development, testing and documentation. See the [publicati
 | [PRONOSTIA](research/PRONOSTIA_FINDINGS.md) | The adaptive advantage observed on XJTU-SY did not replicate on the independent bearing dataset. |
 | [CWRU and MFPT](research/MFPT_COMMON_MODE_FINDINGS.md) | Shared measurement errors can undermine the interpretation of agreement between speed indications. |
 | [Paderborn](research/PADERBORN_CONDITIONAL_FINDINGS.md) | Two timing interpretations produce the same decisions on 68 recordings, but only 6 of 44 damaged recordings receive a correct suggestion; 3 of 24 healthy recordings receive false suggestions. |
+| [DIRG](research/DIRG_DEVELOPMENT_AUDIT.md) | On 119 recordings, envelope processing yields no correct fault suggestions. Condition normalization detects 69/102 damaged versus 71/102 for the original statistical baseline, with eight healthy false alarms in both. |
 | [Virtual degradation model](research/TWIN_CALIBRATION_FINDINGS.md) | A measured vibration-state transition audit shows a small improvement over persistence; it does not establish physical twin calibration. |
 
-The [research index](research/README.md) links to experiment protocols, results and reproducibility instructions. See also the [scientific conclusions](research/SCIENTIFIC_CONCLUSIONS.md) and the [working bearing-diagnostics manuscript](docs/manuscript/manuscript_v0.3.md). The manuscript is not peer reviewed or submitted for publication.
+The [research index](research/README.md) links to experiment protocols, results and reproducibility instructions. See also the [scientific conclusions](research/SCIENTIFIC_CONCLUSIONS.md) and the [current bearing-diagnostics review draft](docs/manuscript/manuscript_v0.4_review.md). The manuscript is not peer reviewed or submitted for publication.
 
-## Current research focus
+## Research boundary
 
-The software release v0.2.0 is complete; subsequent work focuses on whether shared speed-measurement errors undermine selective bearing diagnosis. The [manuscript review](docs/manuscript_review_2026-11-29.md) identifies the remaining scientific limitations. The [prospective study protocol](docs/confirmatory_bearing_study_protocol.md) is a draft, not a registered or executed physical experiment. The [feasibility simulation results](docs/prospective_power_run_2026-11-29.md) use hypothetical assumptions, and the [integrated pipeline](docs/prospective_bearing_pipeline.md) is tested on synthetic signals only.
+The post-release measurement-reliability studies are complete within their defined retrospective scope. The [mathematical comparison](docs/matched_reference_comparison.md) distinguishes compatibility of a reference from correctness of a diagnostic decision. The [DIRG benchmark](research/DIRG_STATIONARY_PROTOCOL.md) and [follow-up results](research/DIRG_DEVELOPMENT_AUDIT.md) are negative transfer findings, not a validated diagnostic method. The [retained decision matrix](research/dirg_closeout/README.md) preserves the 119 recording identities and decisions.
 
-The next research gates are independent mathematical and literature review, a matched comparator design, dataset-rights clarification and access to a supervised calibrated pilot. A separate [DIRG stationary benchmark](research/DIRG_STATIONARY_PROTOCOL.md) evaluated 119 Politecnico di Torino laboratory recordings under nominal-speed holdout: the statistical baseline flagged 71/102 damaged and 8/17 healthy recordings; the order method gave one correct and nine wrong damaged suggestions, and all uncertainty guards withheld every suggestion. The dataset lacks independent shaft-speed measurements. Further platform expansion is not a requirement for the completed software release. New releases and scientific claims require separate evidence and review.
+Further scientific claims require independent review, source-rights clarification and, where relevant, genuinely new calibrated measurements. The [prospective study protocol](docs/confirmatory_bearing_study_protocol.md), [laboratory handoff](docs/laboratory_validation_handoff.md) and [synthetic-only pipeline](docs/prospective_bearing_pipeline.md) are planning and software-development materials, not a completed physical experiment. No additional model tuning on the observed cohorts is planned.
 
 ## Application
 

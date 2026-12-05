@@ -23,3 +23,7 @@ The code now requires a token for non-loopback API binds, avoids persistent pick
 - The manuscript and experimental conclusions still need independent academic review and prospective physical validation. Automated review and successful reruns are not peer review.
 
 The published software archives and their DOI records are separate from these maintenance changes.
+
+## Final review boundary (5 December 2026)
+
+The [closeout](project_closeout.md) records the latest audited source snapshot and completed retrospective research scope. Maintenance history is retained; do not use its earlier test counts as the current baseline. Future changes should be limited to justified defect/security fixes, rights corrections or separately approved research. No fresh security scan or hardware review is claimed here.
