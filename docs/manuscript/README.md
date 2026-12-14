@@ -25,3 +25,5 @@ Use the [v0.4 checklist](v0.4_review_checklist.md), [reference audit](reference_
 For a compact review entry point, see the [academic review brief](academic_review_brief.md) and the [DIRG decision matrix](../../research/dirg_closeout/README.md).
 
 The manuscript review package is part of the [closed retrospective snapshot](../project_closeout.md). Independent scientific review, full source-text review, rights clarification and author approval remain outstanding. Do not use the existence of this draft as evidence of publication acceptance.
+
+[Quantitative manuscript cross-check (14 December)](quantitative_review_2026-12-14.md) and [proposed journal preparation decision](journal_preparation_2026-12-14.md) document the next steps without changing experimental evidence or submitting a paper.
