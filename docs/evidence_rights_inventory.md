@@ -33,4 +33,19 @@ All 15 records contain source attribution. Files below are under research/eviden
 
 The code license does not override third-party rights. Numerical facts and aggregate results are not automatically adaptations, but protected source expression, database rights and applicable license terms must be assessed for the particular material. Until that review is complete, treat all listed material as subject to the relevant source restrictions where applicable; do not assume commercial reuse or further redistribution is cleared.
 
-Review priority: record-level spectral fractions, specimen document-derived values and timing metadata. Obtain clarification from the dataset custodians about publication of derived numerical summaries and metadata. Review the remaining datasets, reports and workflow artifacts separately. No permission has been received or inferred, and the existing Zenodo release has not been changed.
+Review priority: record-level spectral fractions, specimen document-derived values and timing metadata. Obtain clarification from the dataset custodians about publication of derived numerical summaries and metadata. Review the remaining datasets, reports and workflow artifacts separately. No specific derived-material redistribution clarification has been received for the listed files, and the existing Zenodo release has not been changed.
+
+
+## Owner clarification — 14 December 2026
+
+On 13 December 2026 the Paderborn dataset creator and owner confirmed the general permission for noncommercial academic use with attribution and the CC BY-NC 4.0 license. Commercial or intended commercial use requires a separate agreement and fee. This confirms the general academic-use terms; it is not additional authorization covering each of the five Paderborn-derived JSON files above. The author reports sending a follow-up on 14 December requesting clarification for derived numerical results, figures and research findings on GitHub, Zenodo and in academic publications.
+
+| Question | Current status |
+|---|---|
+| Paderborn noncommercial academic use | Confirmed by dataset owner, subject to attribution and license terms |
+| Paderborn source attribution | Author, institution, dataset link and paper recorded in DATA_LICENSE.md and manuscript reference 14 |
+| Paderborn specific derived-material distribution | Clarification requested; response pending |
+| Paderborn commercial or intended commercial product use | Separate paid agreement required; none obtained |
+| MFPT specific derived-material distribution | Outstanding; no new clarification verified in this review |
+
+The five Paderborn files and ten MFPT files remain in the review inventory. The historical checksummed files are not rewritten. No private message, contact address or screenshot is reproduced in the repository. See [dataset attribution](../DATA_LICENSE.md) for the public source links. The scope of this note is the correspondence supplied by the author, not an independent legal determination or a review of the live Zenodo archive.

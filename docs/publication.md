@@ -35,3 +35,7 @@ Use the version-specific DOI for reproducible research and the concept DOI for c
 The DOI identifies a software release, not a peer-reviewed article. Development and documentation involved substantial AI assistance. The [scientific conclusions](../research/SCIENTIFIC_CONCLUSIONS.md) include negative and inconclusive results. The [current review draft](manuscript/manuscript_v0.4_review.md) has not been submitted. The software has not undergone prospective field validation, physical diagnostic calibration or production certification. Publication does not establish third-party redistribution permissions.
 
 The [project closeout](project_closeout.md) defines the later main-branch reference snapshot. It does not change either versioned DOI, software citation, or release archive. Post-release results must be identified by their own source revision and evidence links.
+
+## Dataset-owner clarification (14 December 2026)
+
+Paderborn's dataset owner confirmed on 13 December that noncommercial academic use is permitted with required attribution under CC BY-NC 4.0. Specific clarification regarding further distribution of derived material remains requested, not granted by this general confirmation. See the [updated rights inventory](evidence_rights_inventory.md). Neither archived release nor its citation metadata is altered.

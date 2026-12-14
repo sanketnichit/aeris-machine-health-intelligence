@@ -8,7 +8,7 @@ The project compares methods across simulated and laboratory datasets, including
 
 [Live demo](https://aeris-machine-health-intelligence.streamlit.app/) · [Release v0.2.0](https://github.com/sanketnichit/aeris-machine-health-intelligence/releases/tag/v0.2.0) · [Zenodo archive](https://doi.org/10.5281/zenodo.24533914) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md)
 
-**Licensing scope:** MIT covers the original project code, not third-party datasets or protected derived material. MFPT and Paderborn evidence remains subject to the applicable source terms where relevant; redistribution clarification is outstanding. See [dataset terms](DATA_LICENSE.md) and the [evidence rights inventory](docs/evidence_rights_inventory.md).
+**Licensing scope:** MIT covers the original project code, not third-party datasets or protected derived material. MFPT and Paderborn evidence remains subject to applicable source terms. The Paderborn dataset owner confirmed noncommercial academic use with attribution on 13 December 2026; specific derived-material redistribution clarification remains outstanding for both sources. See [dataset terms](DATA_LICENSE.md) and the [evidence rights inventory](docs/evidence_rights_inventory.md).
 
 AI tools were used in development, testing and documentation. See the [publication record](docs/publication.md) for development provenance and research scope.
 
